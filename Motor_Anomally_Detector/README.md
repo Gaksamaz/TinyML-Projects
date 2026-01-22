@@ -6,9 +6,9 @@ Hardware: STM32F446RE (Cortex-M4), MPU6050 Accelerometer.
 
 Firmware: C (STM32 HAL), CMSIS-DSP (for FFT).
 
-AI/ML: Python, TensorFlow Lite, Scikit-learn.
+AI/ML: Python, TensorFlow Lite.
 
-Tools: STM32CubeIDE, X-CUBE-AI, Jupyter Notebook.
+Tools: STM32CubeIDE, X-CUBE-AI, VS Code.
 
 🧠 Key Features
 Dual Mode Firmware: Toggle between high-speed Data Collection (CSV via Serial) and Real-time Inference.
