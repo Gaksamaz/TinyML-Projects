@@ -1,0 +1,407 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file           : main.c
+  * @brief          : MPU6050 - Dual Mode: Data Collection / AI Inference
+  ******************************************************************************
+  * MODE_DATA_COLLECTION: CSV veri toplama (Python için)
+  * MODE_AI_INFERENCE:    TinyML gerçek zamanlı arıza tespiti
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+
+#include "main.h"
+#include "app_x-cube-ai.h"
+
+/* USER CODE BEGIN Includes */
+#include "mpu6050.h"
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+/* USER CODE END Includes */
+
+/* USER CODE BEGIN PD */
+// ========== MODE SELECTION ==========
+// Uncomment ONLY ONE mode:
+
+#define MODE_DATA_COLLECTION    // CSV veri toplama modu
+//#define MODE_AI_INFERENCE     // TinyML inference modu
+
+// ====================================
+
+#define SAMPLING_RATE_MS 10      // 10ms = 100Hz
+#define WINDOW_SIZE 128          // AI için pencere boyutu
+#define NUM_FEATURES 39          // Özellik sayısı
+
+#ifdef MODE_DATA_COLLECTION
+#define MAX_SAMPLES 10000        // Toplam sample sayısı
+#define PROGRESS_INTERVAL 1000   // LED toggle interval
+#endif
+
+/* USER CODE END PD */
+
+/* Private variables ---------------------------------------------------------*/
+I2C_HandleTypeDef hi2c1;
+UART_HandleTypeDef huart2;
+
+/* USER CODE BEGIN PV */
+#ifndef LD2_Pin
+#define LD2_Pin GPIO_PIN_5
+#endif
+#ifndef LD2_GPIO_Port
+#define LD2_GPIO_Port GPIOA
+#endif
+
+MPU6050_Data mpu_data;
+char msg[150];
+
+#ifdef MODE_DATA_COLLECTION
+// ========== DATA COLLECTION MODE ==========
+uint32_t sample_count = 0;
+
+#elif defined(MODE_AI_INFERENCE)
+// ========== AI INFERENCE MODE ==========
+int16_t accel_x_buffer[WINDOW_SIZE];
+int16_t accel_y_buffer[WINDOW_SIZE];
+int16_t accel_z_buffer[WINDOW_SIZE];
+uint16_t buffer_index = 0;
+
+float features[NUM_FEATURES];
+ai_i8 ai_input[AI_NETWORK_IN_1_SIZE];
+ai_i8 ai_output[AI_NETWORK_OUT_1_SIZE];
+
+// TODO: Python'dan scaler parametrelerini buraya kopyala!
+const float scaler_mean[NUM_FEATURES] = {
+    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f
+};
+
+const float scaler_scale[NUM_FEATURES] = {
+    1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
+    1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
+    1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f
+};
+
+const float AI_INPUT_SCALE = 0.034266364f;
+const int8_t AI_INPUT_ZERO_POINT = -28;
+const float AI_OUTPUT_SCALE = 0.003906250f;
+const int8_t AI_OUTPUT_ZERO_POINT = -128;
+const float THRESHOLD = 0.5f;
+#endif
+
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_I2C1_Init(void);
+static void MX_USART2_UART_Init(void);
+
+/* USER CODE BEGIN PFP */
+void UART_Send(char *text);
+
+#ifdef MODE_AI_INFERENCE
+float calculate_mean(int16_t *data, uint16_t len);
+float calculate_std(int16_t *data, uint16_t len, float mean);
+float calculate_rms(int16_t *data, uint16_t len);
+void extract_features_simple(int16_t *ax, int16_t *ay, int16_t *az, float *feat);
+void normalize_and_quantize(float *features, ai_i8 *quantized);
+float dequantize_output(ai_i8 output);
+#endif
+
+/* USER CODE END PFP */
+
+/* USER CODE BEGIN 0 */
+void UART_Send(char *text)
+{
+    HAL_UART_Transmit(&huart2, (uint8_t*)text, strlen(text), 5000);
+}
+
+#ifdef MODE_AI_INFERENCE
+// ========== AI HELPER FUNCTIONS ==========
+
+float calculate_mean(int16_t *data, uint16_t len)
+{
+    float sum = 0;
+    for(uint16_t i = 0; i < len; i++) sum += (float)data[i];
+    return sum / len;
+}
+
+float calculate_std(int16_t *data, uint16_t len, float mean)
+{
+    float sum = 0;
+    for(uint16_t i = 0; i < len; i++) {
+        float diff = (float)data[i] - mean;
+        sum += diff * diff;
+    }
+    return sqrtf(sum / len);
+}
+
+float calculate_rms(int16_t *data, uint16_t len)
+{
+    float sum = 0;
+    for(uint16_t i = 0; i < len; i++) {
+        float val = (float)data[i];
+        sum += val * val;
+    }
+    return sqrtf(sum / len);
+}
+
+void extract_features_simple(int16_t *ax, int16_t *ay, int16_t *az, float *feat)
+{
+    uint16_t idx = 0;
+    int16_t *axes[3] = {ax, ay, az};
+
+    for(uint8_t axis = 0; axis < 3; axis++)
+    {
+        int16_t *data = axes[axis];
+
+        float mean = calculate_mean(data, WINDOW_SIZE);
+        feat[idx++] = mean;
+
+        float std = calculate_std(data, WINDOW_SIZE, mean);
+        feat[idx++] = std;
+        feat[idx++] = std * std;
+
+        int16_t min_val = data[0], max_val = data[0];
+        for(uint16_t i = 1; i < WINDOW_SIZE; i++) {
+            if(data[i] < min_val) min_val = data[i];
+            if(data[i] > max_val) max_val = data[i];
+        }
+        feat[idx++] = (float)min_val;
+        feat[idx++] = (float)max_val;
+        feat[idx++] = (float)(max_val - min_val);
+        feat[idx++] = calculate_rms(data, WINDOW_SIZE);
+        feat[idx++] = (float)data[WINDOW_SIZE/2];
+        feat[idx++] = 0.0f; // Skewness
+        feat[idx++] = 0.0f; // Kurtosis
+        feat[idx++] = fabsf(mean);
+        feat[idx++] = std;
+        feat[idx++] = (float)max_val;
+    }
+}
+
+void normalize_and_quantize(float *features, ai_i8 *quantized)
+{
+    for(uint16_t i = 0; i < NUM_FEATURES; i++)
+    {
+        float normalized = (features[i] - scaler_mean[i]) / scaler_scale[i];
+        float quantized_float = (normalized / AI_INPUT_SCALE) + AI_INPUT_ZERO_POINT;
+
+        if(quantized_float > 127.0f) quantized_float = 127.0f;
+        if(quantized_float < -128.0f) quantized_float = -128.0f;
+
+        quantized[i] = (ai_i8)quantized_float;
+    }
+}
+
+float dequantize_output(ai_i8 output)
+{
+    return ((float)output - AI_OUTPUT_ZERO_POINT) * AI_OUTPUT_SCALE;
+}
+#endif
+/* USER CODE END 0 */
+
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+
+  MX_GPIO_Init();
+  MX_I2C1_Init();
+  MX_USART2_UART_Init();
+
+#ifdef MODE_AI_INFERENCE
+  MX_X_CUBE_AI_Init();
+#endif
+
+  /* USER CODE BEGIN 2 */
+  HAL_Delay(1000);
+
+#ifdef MODE_DATA_COLLECTION
+  // ========== DATA COLLECTION MODE ==========
+  UART_Send("\r\n*** MPU6050 Data Collection Mode ***\r\n\r\n");
+
+  UART_Send("Scanning I2C...\r\n");
+  uint8_t found = 0;
+  for (uint8_t i = 1; i < 128; i++)
+  {
+      if (HAL_I2C_IsDeviceReady(&hi2c1, i << 1, 1, 10) == HAL_OK)
+      {
+          sprintf(msg, "Found: 0x%02X\r\n", i);
+          UART_Send(msg);
+          found = 1;
+      }
+  }
+
+  if (!found)
+  {
+      UART_Send("ERROR: No I2C devices!\r\n");
+      while(1) {
+          HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
+          HAL_Delay(100);
+      }
+  }
+
+  UART_Send("\r\nInit MPU6050...\r\n");
+  if (MPU6050_Init(&hi2c1) == 0)
+  {
+      UART_Send("MPU6050 OK!\r\n");
+  }
+  else
+  {
+      UART_Send("MPU6050 FAILED!\r\n");
+      while(1) {
+          HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
+          HAL_Delay(250);
+      }
+  }
+
+  UART_Send("\r\nStarting in:\r\n");
+  for(int i = 3; i > 0; i--)
+  {
+      sprintf(msg, "%d...\r\n", i);
+      UART_Send(msg);
+      HAL_Delay(1000);
+  }
+
+  UART_Send("\r\n--- DATA START ---\r\n");
+  UART_Send("accel_x,accel_y,accel_z\r\n");
+
+#elif defined(MODE_AI_INFERENCE)
+  // ========== AI INFERENCE MODE ==========
+  UART_Send("\r\n*** TinyML Motor Anomaly Detection ***\r\n");
+  UART_Send("STM32F446RE + MPU6050 + X-CUBE-AI\r\n\r\n");
+
+  UART_Send("Scanning I2C...\r\n");
+  uint8_t found = 0;
+  for (uint8_t i = 1; i < 128; i++)
+  {
+      if (HAL_I2C_IsDeviceReady(&hi2c1, i << 1, 1, 10) == HAL_OK)
+      {
+          sprintf(msg, "  Found: 0x%02X\r\n", i);
+          UART_Send(msg);
+          found = 1;
+      }
+  }
+
+  if (!found)
+  {
+      UART_Send("\r\nERROR: No I2C devices!\r\n");
+      while(1) {
+          HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
+          HAL_Delay(100);
+      }
+  }
+
+  UART_Send("\r\nInit MPU6050...\r\n");
+  if (MPU6050_Init(&hi2c1) == 0)
+  {
+      UART_Send("  MPU6050: OK\r\n");
+  }
+  else
+  {
+      UART_Send("  MPU6050: FAILED\r\n");
+      while(1) {
+          HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
+          HAL_Delay(250);
+      }
+  }
+
+  UART_Send("\r\nAI Model Info:\r\n");
+  sprintf(msg, "  Input: %d bytes\r\n", AI_NETWORK_IN_1_SIZE);
+  UART_Send(msg);
+  sprintf(msg, "  Output: %d bytes\r\n", AI_NETWORK_OUT_1_SIZE);
+  UART_Send(msg);
+
+  UART_Send("\r\n--- REAL-TIME INFERENCE STARTED ---\r\n\r\n");
+#endif
+
+  /* USER CODE END 2 */
+
+  /* Infinite loop */
+  while (1)
+  {
+#ifdef MODE_DATA_COLLECTION
+    // ========== DATA COLLECTION LOOP ==========
+    if (sample_count < MAX_SAMPLES)
+    {
+        MPU6050_Read_Accel(&hi2c1, &mpu_data);
+
+        sprintf(msg, "%d,%d,%d\r\n",
+                mpu_data.accel_x,
+                mpu_data.accel_y,
+                mpu_data.accel_z);
+        UART_Send(msg);
+
+        sample_count++;
+
+        if (sample_count % PROGRESS_INTERVAL == 0)
+        {
+            HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
+        }
+
+        HAL_Delay(SAMPLING_RATE_MS);
+    }
+    else
+    {
+        if (sample_count == MAX_SAMPLES)
+        {
+            UART_Send("\r\n--- DATA COMPLETE ---\r\n");
+            sprintf(msg, "Total: %lu samples\r\n", (unsigned long)sample_count);
+            UART_Send(msg);
+            sample_count++;
+        }
+
+        HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
+        HAL_Delay(500);
+    }
+
+#elif defined(MODE_AI_INFERENCE)
+    // ========== AI INFERENCE LOOP ==========
+    MPU6050_Read_Accel(&hi2c1, &mpu_data);
+
+    accel_x_buffer[buffer_index] = mpu_data.accel_x;
+    accel_y_buffer[buffer_index] = mpu_data.accel_y;
+    accel_z_buffer[buffer_index] = mpu_data.accel_z;
+
+    buffer_index++;
+
+    if(buffer_index >= WINDOW_SIZE)
+    {
+        buffer_index = 0;
+
+        extract_features_simple(accel_x_buffer, accel_y_buffer, accel_z_buffer, features);
+        normalize_and_quantize(features, ai_input);
+
+        ai_network_run(ai_input, ai_output);
+
+        float prediction = dequantize_output(ai_output[0]);
+
+        if(prediction > THRESHOLD)
+        {
+            sprintf(msg, ">>> FAULT! Score: %.3f <<<\r\n", prediction);
+            UART_Send(msg);
+            HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_SET);
+        }
+        else
+        {
+            sprintf(msg, "OK (%.3f)\r\n", prediction);
+            UART_Send(msg);
+            HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
+        }
+    }
+
+    HAL_Delay(SAMPLING_RATE_MS);
+#endif
+  }
+}
+
+// [Tüm init fonksiyonları aynı kalıyor - değişiklik yok]
+
+void SystemClock_Config(void) { /* ... aynı ... */ }
+static void MX_GPIO_Init(void) { /* ... aynı ... */ }
+static void MX_I2C1_Init(void) { /* ... aynı ... */ }
+static void MX_USART2_UART_Init(void) { /* ... aynı ... */ }
+void Error_Handler(void) { /* ... aynı ... */ }

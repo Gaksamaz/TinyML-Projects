@@ -1,0 +1,208 @@
+ST Edge AI Core v2.2.0-20266 2adc00962
+Created date          : 2026-01-23 00:18:58
+Parameters            : generate --target stm32f4 --name network -m /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite --compression none --verbosity 1 --workspace /tmp/mxAI_workspace57851923246279418462394959176916 --output /home/gaksamaz/.stm32cubemx/network_output
+
+Exec/report summary (generate)
+---------------------------------------------------------------------------------------------------------------------------
+model file         :   /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite   
+type               :   tflite                                                                                              
+c_name             :   network                                                                                             
+compression        :   none                                                                                                
+options            :   allocate-inputs, allocate-outputs                                                                   
+optimization       :   balanced                                                                                            
+target/series      :   stm32f4                                                                                             
+workspace dir      :   /tmp/mxAI_workspace57851923246279418462394959176916                                                 
+output dir         :   /home/gaksamaz/.stm32cubemx/network_output                                                          
+model_fmt          :   ss/sa per tensor                                                                                    
+model_name         :   motor_fault_detection                                                                               
+model_hash         :   0x6ec50f58690d6d70c7c11a897cae472c                                                                  
+params #           :   5,185 items (5.39 KiB)                                                                              
+---------------------------------------------------------------------------------------------------------------------------
+input 1/1          :   'serving_default_dense_input0', int8(1x39), 39 Bytes, QLinear(0.034266364,-28,int8), activations    
+output 1/1         :   'nl_4', int8(1x1), 1 Bytes, QLinear(0.003906250,-128,int8), activations                             
+macc               :   5,186                                                                                               
+weights (ro)       :   5,524 B (5.39 KiB) (1 segment) / -15,216(-73.4%) vs float model                                     
+activations (rw)   :   224 B (224 B) (1 segment) *                                                                         
+ram (total)        :   224 B (224 B) = 224 + 0 + 0                                                                         
+---------------------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers are allocated in the activations buffer
+
+Model name - motor_fault_detection
+------ ------------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- --------------------- 
+m_id   layer (type,original)                            oshape        param/size       macc                     connected to   | c_size            c_macc            c_type                
+------ ------------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- --------------------- 
+0      serving_default_dense_input0 (Input, )           [b:1,c:39]                                                             | +2,752(+100.0%)   +2,560(+100.0%)   Dense_[0]             
+       sequential_dense_MatMul (Placeholder, )          [b:64,c:39]   2,496/2,496                                              | -2,496(-100.0%)                     
+       sequential_dense_B..VariableOp (Placeholder, )   [b:64]        64/256                                                   | -256(-100.0%)                       
+       gemm_0 (Gemm, FULLY_CONNECTED)                   [b:1,c:64]                    2,560     serving_default_dense_input0   |                   -2,560(-100.0%)   
+                                                                                                     sequential_dense_MatMul   | 
+                                                                                              sequential_dense_B..VariableOp   | 
+       nl_0_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:64]                       64                           gemm_0   |                   -64(-100.0%)      
+------ ------------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- --------------------- 
+1      sequential_dense_1_MatMul (Placeholder, )        [b:32,c:64]   2,048/2,048                                              | +128(+6.2%)       +2,080(+100.0%)   Dense_[1]             
+       sequential_dense_1..VariableOp (Placeholder, )   [b:32]        32/128                                                   | -128(-100.0%)                       
+       gemm_1 (Gemm, FULLY_CONNECTED)                   [b:1,c:32]                    2,080                          nl_0_nl   |                   -2,080(-100.0%)   
+                                                                                                   sequential_dense_1_MatMul   | 
+                                                                                              sequential_dense_1..VariableOp   | 
+       nl_1_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:32]                       32                           gemm_1   |                   -32(-100.0%)      
+------ ------------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- --------------------- 
+2      sequential_dense_2_MatMul (Placeholder, )        [b:16,c:32]   512/512                                                  | +64(+12.5%)       +528(+100.0%)     Dense_[2]             
+       sequential_dense_2..VariableOp (Placeholder, )   [b:16]        16/64                                                    | -64(-100.0%)                        
+       gemm_2 (Gemm, FULLY_CONNECTED)                   [b:1,c:16]                      528                          nl_1_nl   |                   -528(-100.0%)     
+                                                                                                   sequential_dense_2_MatMul   | 
+                                                                                              sequential_dense_2..VariableOp   | 
+       nl_2_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:16]                       16                           gemm_2   |                   -16(-100.0%)      
+------ ------------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- --------------------- 
+3      sequential_dense_3_MatMul (Placeholder, )        [b:1,c:16]    16/16                                                    | +4(+25.0%)        +17(+100.0%)      Dense_[3]             
+       sequential_dense_3..VariableOp (Placeholder, )   [b:1]         1/4                                                      | -4(-100.0%)                         
+       gemm_3 (Gemm, FULLY_CONNECTED)                   [b:1,c:1]                        17                          nl_2_nl   |                   -17(-100.0%)      
+                                                                                                   sequential_dense_3_MatMul   | 
+                                                                                              sequential_dense_3..VariableOp   | 
+------ ------------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- --------------------- 
+4      nl_4 (Nonlinearity, LOGISTIC)                    [b:1,c:1]                        10                           gemm_3   |                   -9(-90.0%)        Nonlinearity_[o][4]   
+------ ------------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- --------------------- 
+model/c-model: macc=5,307/5,186 -121(-2.3%) weights=5,524/5,524  activations=--/224 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : motor_fault_detection
+c-name                : network
+c-node #              : 5
+c-array #             : 18
+activations size      : 224 (1 segment)
+weights size          : 5524 (1 segment)
+macc                  : 5186
+inputs                : ['serving_default_dense_input0_output']
+outputs               : ['nl_4_output']
+
+C-Arrays (18)
+------ ------------------------------------- ----------- ------------------------- ----------- --------- 
+c_id   name (*_array)                        item/size   domain/mem-pool           c-type      comment   
+------ ------------------------------------- ----------- ------------------------- ----------- --------- 
+0      gemm_0_bias                           64/256      weights/weights           const s32             
+1      gemm_0_output                         64/64       activations/**default**   s8                    
+2      gemm_0_scratch0                       39/78       activations/**default**   s16                   
+3      gemm_0_weights                        2496/2496   weights/weights           const s8              
+4      gemm_1_bias                           32/128      weights/weights           const s32             
+5      gemm_1_output                         32/32       activations/**default**   s8                    
+6      gemm_1_scratch0                       64/128      activations/**default**   s16                   
+7      gemm_1_weights                        2048/2048   weights/weights           const s8              
+8      gemm_2_bias                           16/64       weights/weights           const s32             
+9      gemm_2_output                         16/16       activations/**default**   s8                    
+10     gemm_2_scratch0                       32/64       activations/**default**   s16                   
+11     gemm_2_weights                        512/512     weights/weights           const s8              
+12     gemm_3_bias                           1/4         weights/weights           const s32             
+13     gemm_3_output                         1/1         activations/**default**   s8                    
+14     gemm_3_scratch0                       16/32       activations/**default**   s16                   
+15     gemm_3_weights                        16/16       weights/weights           const s8              
+16     nl_4_output                           1/1         activations/**default**   s8          /output   
+17     serving_default_dense_input0_output   39/39       activations/**default**   s8          /input    
+------ ------------------------------------- ----------- ------------------------- ----------- --------- 
+
+C-Layers (5)
+------ ---------------- ---- --------------- ------ ------ ---------------------------------------- ------------------ 
+c_id   name (*_layer)   id   layer_type      macc   rom    tensors                                  shape (array id)   
+------ ---------------- ---- --------------- ------ ------ ---------------------------------------- ------------------ 
+0      gemm_0           0    Dense           2560   2752   I: serving_default_dense_input0_output   int8(1x39) (17)    
+                                                           S: gemm_0_scratch0                                          
+                                                           W: gemm_0_weights                        int8(64x39) (3)    
+                                                           W: gemm_0_bias                           int32(64) (0)      
+                                                           O: gemm_0_output                         int8(1x64) (1)     
+------ ---------------- ---- --------------- ------ ------ ---------------------------------------- ------------------ 
+1      gemm_1           1    Dense           2080   2176   I: gemm_0_output                         int8(1x64) (1)     
+                                                           S: gemm_1_scratch0                                          
+                                                           W: gemm_1_weights                        int8(32x64) (7)    
+                                                           W: gemm_1_bias                           int32(32) (4)      
+                                                           O: gemm_1_output                         int8(1x32) (5)     
+------ ---------------- ---- --------------- ------ ------ ---------------------------------------- ------------------ 
+2      gemm_2           2    Dense           528    576    I: gemm_1_output                         int8(1x32) (5)     
+                                                           S: gemm_2_scratch0                                          
+                                                           W: gemm_2_weights                        int8(16x32) (11)   
+                                                           W: gemm_2_bias                           int32(16) (8)      
+                                                           O: gemm_2_output                         int8(1x16) (9)     
+------ ---------------- ---- --------------- ------ ------ ---------------------------------------- ------------------ 
+3      gemm_3           3    Dense           17     20     I: gemm_2_output                         int8(1x16) (9)     
+                                                           S: gemm_3_scratch0                                          
+                                                           W: gemm_3_weights                        int8(1x16) (15)    
+                                                           W: gemm_3_bias                           int32(1) (12)      
+                                                           O: gemm_3_output                         int8(1x1) (13)     
+------ ---------------- ---- --------------- ------ ------ ---------------------------------------- ------------------ 
+4      nl_4             4    Nonlinearity    1      0      I: gemm_3_output                         int8(1x1) (13)     
+                                                           O: nl_4_output                           int8(1x1) (16)     
+------ ---------------- ---- --------------- ------ ------ ---------------------------------------- ------------------ 
+
+
+
+Number of operations per c-layer
+------- ------ --------------------- ------- ------------ 
+c_id    m_id   name (type)               #op         type 
+------- ------ --------------------- ------- ------------ 
+0       0      gemm_0 (Dense)          2,560   smul_s8_s8 
+1       1      gemm_1 (Dense)          2,080   smul_s8_s8 
+2       2      gemm_2 (Dense)            528   smul_s8_s8 
+3       3      gemm_3 (Dense)             17   smul_s8_s8 
+4       4      nl_4 (Nonlinearity)         1     op_s8_s8 
+------- ------ --------------------- ------- ------------ 
+total                                  5,186 
+
+Number of operation types
+---------------- ------- ----------- 
+operation type         #           % 
+---------------- ------- ----------- 
+smul_s8_s8         5,185      100.0% 
+op_s8_s8               1        0.0% 
+
+Complexity report (model)
+------ ------------------------------ ------------------------- ------------------------- ------ 
+m_id   name                           c_macc                    c_rom                     c_id   
+------ ------------------------------ ------------------------- ------------------------- ------ 
+0      serving_default_dense_input0   ||||||||||||||||  49.4%   ||||||||||||||||  49.8%   [0]    
+1      sequential_dense_1_MatMul      |||||||||||||     40.1%   ||||||||||||      39.4%   [1]    
+2      sequential_dense_2_MatMul      ||||              10.2%   ||||              10.4%   [2]    
+3      sequential_dense_3_MatMul      |                  0.3%   |                  0.4%   [3]    
+4      nl_4                           |                  0.0%   |                  0.0%   [4]    
+------ ------------------------------ ------------------------- ------------------------- ------ 
+macc=5,186 weights=5,524 act=224 ram_io=0
+ 
+ Requested memory size by section - "stm32f4" target
+ ------------------------------ ------- -------- ------- ----- 
+ module                            text   rodata    data   bss 
+ ------------------------------ ------- -------- ------- ----- 
+ NetworkRuntime1020_CM4_GCC.a     7,504        0       0     0 
+ network.o                          628      522   2,060   120 
+ network_data.o                      48       16      88     0 
+ lib (toolchain)*                 1,652        0       0     0 
+ ------------------------------ ------- -------- ------- ----- 
+ RT total**                       9,832      538   2,148   120 
+ ------------------------------ ------- -------- ------- ----- 
+ weights                              0    5,528       0     0 
+ activations                          0        0       0   224 
+ io                                   0        0       0     0 
+ ------------------------------ ------- -------- ------- ----- 
+ TOTAL                            9,832    6,066   2,148   344 
+ ------------------------------ ------- -------- ------- ----- 
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  
+  Summary - "stm32f4" target
+  ---------------------------------------------------
+               FLASH (ro)      %*   RAM (rw)       % 
+  ---------------------------------------------------
+  RT total         12,518   69.4%      2,268   91.0% 
+  ---------------------------------------------------
+  TOTAL            18,046              2,492         
+  ---------------------------------------------------
+  *  rt/total
+
+
+Generated files (7)
+------------------------------------------------------------------ 
+/home/gaksamaz/.stm32cubemx/network_output/network_data_params.h   
+/home/gaksamaz/.stm32cubemx/network_output/network_data_params.c   
+/home/gaksamaz/.stm32cubemx/network_output/network_data.h          
+/home/gaksamaz/.stm32cubemx/network_output/network_data.c          
+/home/gaksamaz/.stm32cubemx/network_output/network_config.h        
+/home/gaksamaz/.stm32cubemx/network_output/network.h               
+/home/gaksamaz/.stm32cubemx/network_output/network.c               

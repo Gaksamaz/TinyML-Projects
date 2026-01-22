@@ -1,0 +1,2 @@
+../Core/Src/mpu6050.c:3:9:MPU6050_Init	48	static
+../Core/Src/mpu6050.c:50:6:MPU6050_Read_Accel	32	static

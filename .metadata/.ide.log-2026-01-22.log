@@ -1,0 +1,583 @@
+2026-01-23 00:10:39,502 [INFO] AInterface:116 - AInterface using toolDir: /home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux
+2026-01-23 00:10:39,570 [INFO] AIModelDetailledView:2380 - Analysis status: -
+2026-01-23 00:10:39,571 [INFO] AIModelDetailledView:929 - Selected model: Keras
+2026-01-23 00:11:50,098 [INFO] AIModelDetailledView:929 - Selected model: TFLite
+2026-01-23 00:12:10,208 [INFO] AInterface:259 - ModelName:network; files:[/home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite]; type:TFLite; compression:None
+2026-01-23 00:12:10,210 [INFO] AInterface:526 - workspaceTempDir: /tmp/mxAI_workspace539255704906113879788212860755577
+2026-01-23 00:12:10,211 [INFO] AInterface:1176 - Setting Env: /home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux
+2026-01-23 00:12:10,224 [INFO] STM32CubeIDEBuilder:265 - Looking for gnu-tools-for-stm32 tools/bin/arm-none-eabi-gcc in /opt/st/stm32cubeide_1.19.0
+2026-01-23 00:12:10,230 [INFO] STM32CubeIDEBuilder:294 - checking /opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/arm-none-eabi-gcc
+2026-01-23 00:12:10,230 [INFO] STM32CubeIDEBuilder:297 - ret=/opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/arm-none-eabi-gcc
+2026-01-23 00:12:10,230 [INFO] STM32CubeIDEBuilder:311 - returning /opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/arm-none-eabi-gcc
+2026-01-23 00:12:10,230 [INFO] AInterface:1233 - Custom PATH variable: /home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux:/bin:/usr/bin:/usr/sbin:/sbin:/home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux/node/bin:/opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin
+2026-01-23 00:12:10,278 [INFO] CmdLine:115 - Command: /home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux/stedgeai analyze --target stm32f4 --name network -m /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite --compression none --verbosity 1 --workspace /tmp/mxAI_workspace539255704906113879788212860755577 --output /home/gaksamaz/.stm32cubemx/network_output
+2026-01-23 00:12:10,308 [INFO] AIModelDetailledView:2380 - Analysis status: pending
+2026-01-23 00:12:11,545 [INFO] CmdLine:76 - ST Edge AI Core v2.2.0-20266 2adc00962
+2026-01-23 00:12:22,402 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:12:22,403 [INFO] CmdLine:76 - Creating c (debug) info json file /home/gaksamaz/.stm32cubemx/network_output/network_c_info.json
+2026-01-23 00:12:22,446 [INFO] CmdLine:76 -  
+2026-01-23 00:12:22,446 [INFO] CmdLine:76 -  Exec/report summary (analyze)
+2026-01-23 00:12:22,446 [INFO] CmdLine:76 -  ---------------------------------------------------------------------------------------------------------------------------
+2026-01-23 00:12:22,447 [INFO] CmdLine:76 -  model file         :   /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite   
+2026-01-23 00:12:22,447 [INFO] CmdLine:76 -  type               :   tflite                                                                                              
+2026-01-23 00:12:22,448 [INFO] CmdLine:76 -  c_name             :   network                                                                                             
+2026-01-23 00:12:22,448 [INFO] CmdLine:76 -  compression        :   none                                                                                                
+2026-01-23 00:12:22,449 [INFO] CmdLine:76 -  options            :   allocate-inputs, allocate-outputs                                                                   
+2026-01-23 00:12:22,449 [INFO] CmdLine:76 -  optimization       :   balanced                                                                                            
+2026-01-23 00:12:22,451 [INFO] CmdLine:76 -  target/series      :   stm32f4                                                                                             
+2026-01-23 00:12:22,452 [INFO] CmdLine:76 -  workspace dir      :   /tmp/mxAI_workspace539255704906113879788212860755577                                                
+2026-01-23 00:12:22,452 [INFO] CmdLine:76 -  output dir         :   /home/gaksamaz/.stm32cubemx/network_output                                                          
+2026-01-23 00:12:22,453 [INFO] CmdLine:76 -  model_fmt          :   ss/sa per tensor                                                                                    
+2026-01-23 00:12:22,457 [INFO] CmdLine:76 -  model_name         :   motor_fault_detection                                                                               
+2026-01-23 00:12:22,458 [INFO] CmdLine:76 -  model_hash         :   0x6ec50f58690d6d70c7c11a897cae472c                                                                  
+2026-01-23 00:12:22,458 [INFO] CmdLine:76 -  params #           :   5,185 items (5.39 KiB)                                                                              
+2026-01-23 00:12:22,459 [INFO] CmdLine:76 -  ---------------------------------------------------------------------------------------------------------------------------
+2026-01-23 00:12:22,459 [INFO] CmdLine:76 -  input 1/1          :   'serving_default_dense_input0', int8(1x39), 39 Bytes, QLinear(0.034266364,-28,int8), activations    
+2026-01-23 00:12:22,460 [INFO] CmdLine:76 -  output 1/1         :   'nl_4', int8(1x1), 1 Bytes, QLinear(0.003906250,-128,int8), activations                             
+2026-01-23 00:12:22,460 [INFO] CmdLine:76 -  macc               :   5,186                                                                                               
+2026-01-23 00:12:22,461 [INFO] CmdLine:76 -  weights (ro)       :   5,524 B (5.39 KiB) (1 segment) / -15,216(-73.4%) vs float model                                     
+2026-01-23 00:12:22,461 [INFO] CmdLine:76 -  activations (rw)   :   224 B (224 B) (1 segment) *                                                                         
+2026-01-23 00:12:22,462 [INFO] CmdLine:76 -  ram (total)        :   224 B (224 B) = 224 + 0 + 0                                                                         
+2026-01-23 00:12:22,462 [INFO] CmdLine:76 -  ---------------------------------------------------------------------------------------------------------------------------
+2026-01-23 00:12:22,473 [INFO] CmdLine:76 -  (*) 'input'/'output' buffers are allocated in the activations buffer
+2026-01-23 00:12:22,473 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:12:22,474 [INFO] CmdLine:76 - Computing AI RT data/code size (target=stm32f4)..
+2026-01-23 00:12:23,796 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:12:23,797 [INFO] CmdLine:76 -  Model name - motor_fault_detection
+2026-01-23 00:12:23,798 [INFO] CmdLine:76 -  ------ ----------------------------------- ------------- ------------- ------- --------------------------------
+2026-01-23 00:12:23,799 [INFO] CmdLine:76 -  m_id   layer (original)                    oshape        param/size       macc                     connected to
+2026-01-23 00:12:23,800 [INFO] CmdLine:76 -  ------ ----------------------------------- ------------- ------------- ------- --------------------------------
+2026-01-23 00:12:23,806 [INFO] CmdLine:76 -  0      serving_default_dense_input0 ()     [b:1,c:39]
+2026-01-23 00:12:23,807 [INFO] CmdLine:76 -         sequential_dense_MatMul ()          [b:64,c:39]   2,496/2,496
+2026-01-23 00:12:23,807 [INFO] CmdLine:76 -         sequential_dense_B..VariableOp ()   [b:64]        64/256
+2026-01-23 00:12:23,808 [INFO] CmdLine:76 -         gemm_0 (FULLY_CONNECTED)            [b:1,c:64]                    2,560     serving_default_dense_input0
+2026-01-23 00:12:23,809 [INFO] CmdLine:76 -                                                                                          sequential_dense_MatMul
+2026-01-23 00:12:23,809 [INFO] CmdLine:76 -                                                                                   sequential_dense_B..VariableOp
+2026-01-23 00:12:23,810 [INFO] CmdLine:76 -         nl_0_nl (FULLY_CONNECTED)           [b:1,c:64]                       64                           gemm_0
+2026-01-23 00:12:23,811 [INFO] CmdLine:76 -  ------ ----------------------------------- ------------- ------------- ------- --------------------------------
+2026-01-23 00:12:23,814 [INFO] CmdLine:76 -  1      sequential_dense_1_MatMul ()        [b:32,c:64]   2,048/2,048
+2026-01-23 00:12:23,814 [INFO] CmdLine:76 -         sequential_dense_1..VariableOp ()   [b:32]        32/128
+2026-01-23 00:12:23,817 [INFO] CmdLine:76 -         gemm_1 (FULLY_CONNECTED)            [b:1,c:32]                    2,080                          nl_0_nl
+2026-01-23 00:12:23,817 [INFO] CmdLine:76 -                                                                                        sequential_dense_1_MatMul
+2026-01-23 00:12:23,819 [INFO] CmdLine:76 -                                                                                   sequential_dense_1..VariableOp
+2026-01-23 00:12:23,822 [INFO] CmdLine:76 -         nl_1_nl (FULLY_CONNECTED)           [b:1,c:32]                       32                           gemm_1
+2026-01-23 00:12:23,823 [INFO] CmdLine:76 -  ------ ----------------------------------- ------------- ------------- ------- --------------------------------
+2026-01-23 00:12:23,823 [INFO] CmdLine:76 -  2      sequential_dense_2_MatMul ()        [b:16,c:32]   512/512
+2026-01-23 00:12:23,824 [INFO] CmdLine:76 -         sequential_dense_2..VariableOp ()   [b:16]        16/64
+2026-01-23 00:12:23,825 [INFO] CmdLine:76 -         gemm_2 (FULLY_CONNECTED)            [b:1,c:16]                      528                          nl_1_nl
+2026-01-23 00:12:23,825 [INFO] CmdLine:76 -                                                                                        sequential_dense_2_MatMul
+2026-01-23 00:12:23,825 [INFO] CmdLine:76 -                                                                                   sequential_dense_2..VariableOp
+2026-01-23 00:12:23,826 [INFO] CmdLine:76 -         nl_2_nl (FULLY_CONNECTED)           [b:1,c:16]                       16                           gemm_2
+2026-01-23 00:12:23,826 [INFO] CmdLine:76 -  ------ ----------------------------------- ------------- ------------- ------- --------------------------------
+2026-01-23 00:12:23,827 [INFO] CmdLine:76 -  3      sequential_dense_3_MatMul ()        [b:1,c:16]    16/16
+2026-01-23 00:12:23,829 [INFO] CmdLine:76 -         sequential_dense_3..VariableOp ()   [b:1]         1/4
+2026-01-23 00:12:23,830 [INFO] CmdLine:76 -         gemm_3 (FULLY_CONNECTED)            [b:1,c:1]                        17                          nl_2_nl
+2026-01-23 00:12:23,830 [INFO] CmdLine:76 -                                                                                        sequential_dense_3_MatMul
+2026-01-23 00:12:23,831 [INFO] CmdLine:76 -                                                                                   sequential_dense_3..VariableOp
+2026-01-23 00:12:23,831 [INFO] CmdLine:76 -  ------ ----------------------------------- ------------- ------------- ------- --------------------------------
+2026-01-23 00:12:23,832 [INFO] CmdLine:76 -  4      nl_4 (LOGISTIC)                     [b:1,c:1]                        10                           gemm_3
+2026-01-23 00:12:23,832 [INFO] CmdLine:76 -  ------ ----------------------------------- ------------- ------------- ------- --------------------------------
+2026-01-23 00:12:23,833 [INFO] CmdLine:76 -  model: macc=5,307 weights=5,524 activations=-- io=--
+2026-01-23 00:12:23,834 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:12:23,835 [INFO] CmdLine:76 -  Number of operations per c-layer
+2026-01-23 00:12:23,836 [INFO] CmdLine:76 -  ------- ------ --------------------- ------- ------------
+2026-01-23 00:12:23,837 [INFO] CmdLine:76 -  c_id    m_id   name (type)               #op         type
+2026-01-23 00:12:23,837 [INFO] CmdLine:76 -  ------- ------ --------------------- ------- ------------
+2026-01-23 00:12:23,846 [INFO] CmdLine:76 -  0       0      gemm_0 (Dense)          2,560   smul_s8_s8
+2026-01-23 00:12:23,847 [INFO] CmdLine:76 -  1       1      gemm_1 (Dense)          2,080   smul_s8_s8
+2026-01-23 00:12:23,847 [INFO] CmdLine:76 -  2       2      gemm_2 (Dense)            528   smul_s8_s8
+2026-01-23 00:12:23,848 [INFO] CmdLine:76 -  3       3      gemm_3 (Dense)             17   smul_s8_s8
+2026-01-23 00:12:23,849 [INFO] CmdLine:76 -  4       4      nl_4 (Nonlinearity)         1     op_s8_s8
+2026-01-23 00:12:23,850 [INFO] CmdLine:76 -  ------- ------ --------------------- ------- ------------
+2026-01-23 00:12:23,850 [INFO] CmdLine:76 -  total                                  5,186
+2026-01-23 00:12:23,851 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:12:23,851 [INFO] CmdLine:76 -  Number of operation types
+2026-01-23 00:12:23,851 [INFO] CmdLine:76 -  ---------------- ------- -----------
+2026-01-23 00:12:23,852 [INFO] CmdLine:76 -  operation type         #           %
+2026-01-23 00:12:23,852 [INFO] CmdLine:76 -  ---------------- ------- -----------
+2026-01-23 00:12:23,852 [INFO] CmdLine:76 -  smul_s8_s8         5,185      100.0%
+2026-01-23 00:12:23,853 [INFO] CmdLine:76 -  op_s8_s8               1        0.0%
+2026-01-23 00:12:23,853 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:12:23,853 [INFO] CmdLine:76 -  Complexity report (model)
+2026-01-23 00:12:23,854 [INFO] CmdLine:76 -  ------ ------------------------------ ------------------------- ------------------------- ------
+2026-01-23 00:12:23,857 [INFO] CmdLine:76 -  m_id   name                           c_macc                    c_rom                     c_id
+2026-01-23 00:12:23,858 [INFO] CmdLine:76 -  ------ ------------------------------ ------------------------- ------------------------- ------
+2026-01-23 00:12:23,861 [INFO] CmdLine:76 -  0      serving_default_dense_input0   ||||||||||||||||  49.4%   ||||||||||||||||  49.8%   [0]
+2026-01-23 00:12:23,862 [INFO] CmdLine:76 -  1      sequential_dense_1_MatMul      |||||||||||||     40.1%   ||||||||||||      39.4%   [1]
+2026-01-23 00:12:23,867 [INFO] CmdLine:76 -  2      sequential_dense_2_MatMul      ||||              10.2%   ||||              10.4%   [2]
+2026-01-23 00:12:23,868 [INFO] CmdLine:76 -  3      sequential_dense_3_MatMul      |                  0.3%   |                  0.4%   [3]
+2026-01-23 00:12:23,868 [INFO] CmdLine:76 -  4      nl_4                           |                  0.0%   |                  0.0%   [4]
+2026-01-23 00:12:23,869 [INFO] CmdLine:76 -  ------ ------------------------------ ------------------------- ------------------------- ------
+2026-01-23 00:12:23,869 [INFO] CmdLine:76 -  macc=5,186 weights=5,524 act=224 ram_io=0
+2026-01-23 00:12:23,870 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:12:23,870 [INFO] CmdLine:76 -  Requested memory size by section - "stm32f4" target
+2026-01-23 00:12:23,871 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:12:23,871 [INFO] CmdLine:76 -  module                            text   rodata    data   bss
+2026-01-23 00:12:23,872 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:12:23,872 [INFO] CmdLine:76 -  NetworkRuntime1020_CM4_GCC.a     7,504        0       0     0
+2026-01-23 00:12:23,873 [INFO] CmdLine:76 -  network.o                          628      522   2,060   120
+2026-01-23 00:12:23,873 [INFO] CmdLine:76 -  network_data.o                      48       16      88     0
+2026-01-23 00:12:23,873 [INFO] CmdLine:76 -  lib (toolchain)*                 1,652        0       0     0
+2026-01-23 00:12:23,873 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:12:23,874 [INFO] CmdLine:76 -  RT total**                       9,832      538   2,148   120
+2026-01-23 00:12:23,874 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:12:23,874 [INFO] CmdLine:76 -  weights                              0    5,528       0     0
+2026-01-23 00:12:23,875 [INFO] CmdLine:76 -  activations                          0        0       0   224
+2026-01-23 00:12:23,875 [INFO] CmdLine:76 -  io                                   0        0       0     0
+2026-01-23 00:12:23,876 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:12:23,876 [INFO] CmdLine:76 -  TOTAL                            9,832    6,066   2,148   344
+2026-01-23 00:12:23,877 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:12:23,877 [INFO] CmdLine:76 -  *  toolchain objects (libm/libgcc*)
+2026-01-23 00:12:23,877 [INFO] CmdLine:76 -  ** RT AI runtime objects (kernels+infrastructure)
+2026-01-23 00:12:23,877 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:12:23,878 [INFO] CmdLine:76 -   Summary - "stm32f4" target
+2026-01-23 00:12:23,878 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:12:23,878 [INFO] CmdLine:76 -                FLASH (ro)      %*   RAM (rw)       %
+2026-01-23 00:12:23,879 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:12:23,879 [INFO] CmdLine:76 -   RT total         12,518   69.4%      2,268   91.0%
+2026-01-23 00:12:23,880 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:12:23,884 [INFO] CmdLine:76 -   TOTAL            18,046              2,492
+2026-01-23 00:12:23,885 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:12:23,885 [INFO] CmdLine:76 -   *  rt/total
+2026-01-23 00:12:23,887 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:12:23,887 [INFO] CmdLine:76 - Creating txt report file /home/gaksamaz/.stm32cubemx/network_output/network_analyze_report.txt
+2026-01-23 00:12:27,473 [INFO] CmdLine:76 - elapsed time (analyze): 15.927s
+2026-01-23 00:12:28,503 [INFO] CmdLine:148 - stedgeai exit with status: 0
+2026-01-23 00:12:28,512 [INFO] AIModelDetailledView:1184 - Model file:      motor_fault_detection.tflite
+2026-01-23 00:12:28,512 [INFO] AIModelDetailledView:1184 - Total Flash:     18042 B (17.62 KiB)
+2026-01-23 00:12:28,513 [INFO] AIModelDetailledView:1184 -     Weights:     5524 B (5.39 KiB)
+2026-01-23 00:12:28,517 [INFO] AIModelDetailledView:1184 -     Library:     12518 B (12.22 KiB)
+2026-01-23 00:12:28,517 [INFO] AIModelDetailledView:1184 - Total Ram:       2492 B (2.43 KiB)
+2026-01-23 00:12:28,518 [INFO] AIModelDetailledView:1184 -     Activations: 224 B
+2026-01-23 00:12:28,518 [INFO] AIModelDetailledView:1184 -     Library:     2268 B (2.21 KiB)
+2026-01-23 00:12:28,519 [INFO] AIModelDetailledView:1184 -     Input:       39 B (included in Activations)
+2026-01-23 00:12:28,519 [INFO] AIModelDetailledView:1184 -     Output:      1 B (included in Activations)
+2026-01-23 00:12:28,520 [INFO] AIModelDetailledView:1184 - Done
+2026-01-23 00:12:28,520 [INFO] AIModelDetailledView:2715 - Analyze complete on AI model
+2026-01-23 00:12:28,633 [INFO] AIModelDetailledView:2380 - Analysis status: done
+2026-01-23 00:14:14,344 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 305511896 Bytes (877658112)
+2026-01-23 00:14:16,306 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 344831448 Bytes (877658112)
+2026-01-23 00:14:17,999 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 396211672 Bytes (877658112)
+2026-01-23 00:14:18,855 [INFO] ProjectBuilder:2395 - IP not ready for code generation: STMicroelectronics.X-CUBE-AI.10.2.0
+2026-01-23 00:14:27,607 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: SYS
+2026-01-23 00:14:27,607 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: RCC
+2026-01-23 00:14:27,607 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: I2C
+2026-01-23 00:14:27,607 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: NVIC
+2026-01-23 00:14:27,607 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: USART
+2026-01-23 00:14:27,607 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: STMicroelectronics.X-CUBE-AI.10.2.0
+2026-01-23 00:14:27,610 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: GPIO
+2026-01-23 00:14:27,616 [INFO] CodeGenerator:892 - code generatio: config db path: /opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.common.mx_6.15.0.202507011659//db/
+2026-01-23 00:14:27,624 [WARN] IP:2250 - I2C_Coeff_DF not found: check if there is a RefParameter without a condition.
+2026-01-23 00:14:27,625 [WARN] IP:2250 - Analog_Filter not found: check if there is a RefParameter without a condition.
+2026-01-23 00:14:27,885 [INFO] IP:3329 - RTE Config file name : RTE_Component
+2026-01-23 00:14:27,885 [INFO] IP:3347 - RTE template : RTE_Components.ftl
+2026-01-23 00:14:27,906 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/license.tmp_save
+2026-01-23 00:14:28,562 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/license.tmp
+2026-01-23 00:14:28,625 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/gpio.tmp_save
+2026-01-23 00:14:29,043 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/gpio.tmp
+2026-01-23 00:14:29,285 [INFO] Middleware:1452 - No code input for Bsp Dependency
+2026-01-23 00:14:29,287 [INFO] Middleware:1452 - No code input for Bsp Dependency
+2026-01-23 00:14:29,288 [INFO] IP:3329 - RTE Config file name : RTE_Component
+2026-01-23 00:14:29,288 [INFO] IP:3347 - RTE template : RTE_Components.ftl
+2026-01-23 00:14:29,291 [INFO] Middleware:1452 - No code input for Bsp Dependency
+2026-01-23 00:14:29,292 [INFO] Middleware:1452 - No code input for Bsp Dependency
+2026-01-23 00:14:29,293 [INFO] IP:3329 - RTE Config file name : RTE_Component
+2026-01-23 00:14:29,293 [INFO] IP:3347 - RTE template : RTE_Components.ftl
+2026-01-23 00:14:29,300 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/App/app_x-cube-ai.h_save
+2026-01-23 00:14:29,721 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/App/app_x-cube-ai.h
+2026-01-23 00:14:29,726 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/constants_ai.h_save
+2026-01-23 00:14:30,064 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/constants_ai.h
+2026-01-23 00:14:30,068 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/App/app_x-cube-ai.c_save
+2026-01-23 00:14:30,318 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/App/app_x-cube-ai.c
+2026-01-23 00:14:30,330 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/stm32f4xx_it.c_save
+2026-01-23 00:14:31,118 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/stm32f4xx_it.c
+2026-01-23 00:14:31,124 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/stm32f4xx_it.h_save
+2026-01-23 00:14:31,253 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/stm32f4xx_it.h
+2026-01-23 00:14:31,256 [INFO] IP:3329 - RTE Config file name : RTE_Component
+2026-01-23 00:14:31,256 [INFO] IP:3347 - RTE template : RTE_Components.ftl
+2026-01-23 00:14:31,256 [INFO] CodeGenerator:2312 - Add RTE Code Input 
+2026-01-23 00:14:31,261 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/RTE_Components.h_save
+2026-01-23 00:14:31,352 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/RTE_Components.h
+2026-01-23 00:14:31,364 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/stm32f4xx_hal_msp.c_save
+2026-01-23 00:14:31,571 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/stm32f4xx_hal_msp.c
+2026-01-23 00:14:31,576 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/system.tmp_save
+2026-01-23 00:14:31,682 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/system.tmp
+2026-01-23 00:14:31,694 [INFO] CodeEngine:321 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/stm32f4xx_hal_conf.h_save
+2026-01-23 00:14:31,809 [INFO] CodeEngine:345 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/stm32f4xx_hal_conf.h
+2026-01-23 00:14:31,851 [WARN] IPConfigManager:3238 - Warning: the RefConfig PLL2P_FOR_MCO is not available in your config.xml file
+2026-01-23 00:14:31,884 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/main.h_save
+2026-01-23 00:14:32,013 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/main.h
+2026-01-23 00:14:32,017 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/main.c_save
+2026-01-23 00:14:32,257 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/main.c
+2026-01-23 00:14:32,587 [INFO] AInterface:322 - ModelName:network; files:[/home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite]; type:TFLite; compression:None
+2026-01-23 00:14:32,588 [INFO] AInterface:526 - workspaceTempDir: /tmp/mxAI_workspace553493617388111183895777540258197
+2026-01-23 00:14:32,589 [INFO] AInterface:1176 - Setting Env: /home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux
+2026-01-23 00:14:32,597 [INFO] STM32CubeIDEBuilder:265 - Looking for gnu-tools-for-stm32 tools/bin/arm-none-eabi-gcc in /opt/st/stm32cubeide_1.19.0
+2026-01-23 00:14:32,606 [INFO] STM32CubeIDEBuilder:294 - checking /opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/arm-none-eabi-gcc
+2026-01-23 00:14:32,606 [INFO] STM32CubeIDEBuilder:297 - ret=/opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/arm-none-eabi-gcc
+2026-01-23 00:14:32,610 [INFO] STM32CubeIDEBuilder:311 - returning /opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/arm-none-eabi-gcc
+2026-01-23 00:14:32,611 [INFO] AInterface:1233 - Custom PATH variable: /home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux:/bin:/usr/bin:/usr/sbin:/sbin:/home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux/node/bin:/opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin
+2026-01-23 00:14:32,654 [INFO] CmdLine:115 - Command: /home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux/stedgeai generate --target stm32f4 --name network -m /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite --compression none --verbosity 1 --workspace /tmp/mxAI_workspace553493617388111183895777540258197 --output /home/gaksamaz/.stm32cubemx/network_output
+2026-01-23 00:14:32,655 [INFO] AIModelDetailledView:2380 - Analysis status: pending
+2026-01-23 00:14:34,196 [INFO] CmdLine:76 - ST Edge AI Core v2.2.0-20266 2adc00962
+2026-01-23 00:14:46,759 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:14:46,760 [INFO] CmdLine:76 - Creating c (debug) info json file /home/gaksamaz/.stm32cubemx/network_output/network_c_info.json
+2026-01-23 00:14:46,813 [INFO] CmdLine:76 -  
+2026-01-23 00:14:46,813 [INFO] CmdLine:76 -  Exec/report summary (generate)
+2026-01-23 00:14:46,813 [INFO] CmdLine:76 -  ---------------------------------------------------------------------------------------------------------------------------
+2026-01-23 00:14:46,814 [INFO] CmdLine:76 -  model file         :   /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite   
+2026-01-23 00:14:46,814 [INFO] CmdLine:76 -  type               :   tflite                                                                                              
+2026-01-23 00:14:46,814 [INFO] CmdLine:76 -  c_name             :   network                                                                                             
+2026-01-23 00:14:46,814 [INFO] CmdLine:76 -  compression        :   none                                                                                                
+2026-01-23 00:14:46,814 [INFO] CmdLine:76 -  options            :   allocate-inputs, allocate-outputs                                                                   
+2026-01-23 00:14:46,814 [INFO] CmdLine:76 -  optimization       :   balanced                                                                                            
+2026-01-23 00:14:46,815 [INFO] CmdLine:76 -  target/series      :   stm32f4                                                                                             
+2026-01-23 00:14:46,816 [INFO] CmdLine:76 -  workspace dir      :   /tmp/mxAI_workspace553493617388111183895777540258197                                                
+2026-01-23 00:14:46,817 [INFO] CmdLine:76 -  output dir         :   /home/gaksamaz/.stm32cubemx/network_output                                                          
+2026-01-23 00:14:46,817 [INFO] CmdLine:76 -  model_fmt          :   ss/sa per tensor                                                                                    
+2026-01-23 00:14:46,818 [INFO] CmdLine:76 -  model_name         :   motor_fault_detection                                                                               
+2026-01-23 00:14:46,819 [INFO] CmdLine:76 -  model_hash         :   0x6ec50f58690d6d70c7c11a897cae472c                                                                  
+2026-01-23 00:14:46,819 [INFO] CmdLine:76 -  params #           :   5,185 items (5.39 KiB)                                                                              
+2026-01-23 00:14:46,820 [INFO] CmdLine:76 -  ---------------------------------------------------------------------------------------------------------------------------
+2026-01-23 00:14:46,820 [INFO] CmdLine:76 -  input 1/1          :   'serving_default_dense_input0', int8(1x39), 39 Bytes, QLinear(0.034266364,-28,int8), activations    
+2026-01-23 00:14:46,820 [INFO] CmdLine:76 -  output 1/1         :   'nl_4', int8(1x1), 1 Bytes, QLinear(0.003906250,-128,int8), activations                             
+2026-01-23 00:14:46,820 [INFO] CmdLine:76 -  macc               :   5,186                                                                                               
+2026-01-23 00:14:46,821 [INFO] CmdLine:76 -  weights (ro)       :   5,524 B (5.39 KiB) (1 segment) / -15,216(-73.4%) vs float model                                     
+2026-01-23 00:14:46,821 [INFO] CmdLine:76 -  activations (rw)   :   224 B (224 B) (1 segment) *                                                                         
+2026-01-23 00:14:46,821 [INFO] CmdLine:76 -  ram (total)        :   224 B (224 B) = 224 + 0 + 0                                                                         
+2026-01-23 00:14:46,821 [INFO] CmdLine:76 -  ---------------------------------------------------------------------------------------------------------------------------
+2026-01-23 00:14:46,822 [INFO] CmdLine:76 -  (*) 'input'/'output' buffers are allocated in the activations buffer
+2026-01-23 00:14:46,829 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:14:46,830 [INFO] CmdLine:76 - Computing AI RT data/code size (target=stm32f4)..
+2026-01-23 00:14:48,493 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:14:48,494 [INFO] CmdLine:76 -  Requested memory size by section - "stm32f4" target
+2026-01-23 00:14:48,494 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:14:48,495 [INFO] CmdLine:76 -  module                            text   rodata    data   bss
+2026-01-23 00:14:48,495 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:14:48,495 [INFO] CmdLine:76 -  NetworkRuntime1020_CM4_GCC.a     7,504        0       0     0
+2026-01-23 00:14:48,495 [INFO] CmdLine:76 -  network.o                          628      522   2,060   120
+2026-01-23 00:14:48,496 [INFO] CmdLine:76 -  network_data.o                      48       16      88     0
+2026-01-23 00:14:48,496 [INFO] CmdLine:76 -  lib (toolchain)*                 1,652        0       0     0
+2026-01-23 00:14:48,496 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:14:48,497 [INFO] CmdLine:76 -  RT total**                       9,832      538   2,148   120
+2026-01-23 00:14:48,497 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:14:48,497 [INFO] CmdLine:76 -  weights                              0    5,528       0     0
+2026-01-23 00:14:48,498 [INFO] CmdLine:76 -  activations                          0        0       0   224
+2026-01-23 00:14:48,499 [INFO] CmdLine:76 -  io                                   0        0       0     0
+2026-01-23 00:14:48,500 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:14:48,500 [INFO] CmdLine:76 -  TOTAL                            9,832    6,066   2,148   344
+2026-01-23 00:14:48,501 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:14:48,501 [INFO] CmdLine:76 -  *  toolchain objects (libm/libgcc*)
+2026-01-23 00:14:48,502 [INFO] CmdLine:76 -  ** RT AI runtime objects (kernels+infrastructure)
+2026-01-23 00:14:48,502 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:14:48,502 [INFO] CmdLine:76 -   Summary - "stm32f4" target
+2026-01-23 00:14:48,502 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:14:48,503 [INFO] CmdLine:76 -                FLASH (ro)      %*   RAM (rw)       %
+2026-01-23 00:14:48,503 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:14:48,503 [INFO] CmdLine:76 -   RT total         12,518   69.4%      2,268   91.0%
+2026-01-23 00:14:48,504 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:14:48,504 [INFO] CmdLine:76 -   TOTAL            18,046              2,492
+2026-01-23 00:14:48,504 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:14:48,504 [INFO] CmdLine:76 -   *  rt/total
+2026-01-23 00:14:48,505 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:14:48,505 [INFO] CmdLine:76 -  Generated files (7)
+2026-01-23 00:14:48,505 [INFO] CmdLine:76 -  ------------------------------------------------------------------
+2026-01-23 00:14:48,505 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network_data_params.h
+2026-01-23 00:14:48,506 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network_data_params.c
+2026-01-23 00:14:48,506 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network_data.h
+2026-01-23 00:14:48,506 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network_data.c
+2026-01-23 00:14:48,506 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network_config.h
+2026-01-23 00:14:48,506 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network.h
+2026-01-23 00:14:48,507 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network.c
+2026-01-23 00:14:48,507 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:14:48,507 [INFO] CmdLine:76 - Creating txt report file /home/gaksamaz/.stm32cubemx/network_output/network_generate_report.txt
+2026-01-23 00:14:53,929 [INFO] CmdLine:76 - elapsed time (generate): 19.730s
+2026-01-23 00:14:55,141 [INFO] CmdLine:148 - stedgeai exit with status: 0
+2026-01-23 00:14:55,146 [INFO] AIModelDetailledView:2380 - Analysis status: done
+2026-01-23 00:14:55,593 [INFO] ProjectBuilder:3606 - Time for Copy HAL[1] : 171mS.
+2026-01-23 00:14:55,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,598 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,598 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,598 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,598 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:14:55,609 [INFO] ProjectBuilder:5216 - Project Generator version: 4.7.0-B52
+2026-01-23 00:14:55,903 [INFO] ConfigFileManager:1595 - The Die is : DIE421
+2026-01-23 00:14:59,227 [INFO] ProjectBuilder:5496 - Time for Generating toolchain IDE Files: 3619mS.
+2026-01-23 00:14:59,228 [INFO] ProjectBuilder:3463 - Time for Copy CMSIS : 0mS.
+2026-01-23 00:14:59,230 [INFO] ProjectBuilder:3463 - Time for Copy CMSIS : 0mS.
+2026-01-23 00:18:06,180 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 701442232 Bytes (877658112)
+2026-01-23 00:18:08,461 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 736043192 Bytes (877658112)
+2026-01-23 00:18:09,234 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 306301792 Bytes (877658112)
+2026-01-23 00:18:09,568 [INFO] ProjectBuilder:2395 - IP not ready for code generation: STMicroelectronics.X-CUBE-AI.10.2.0
+2026-01-23 00:18:40,071 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: SYS
+2026-01-23 00:18:40,071 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: RCC
+2026-01-23 00:18:40,072 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: I2C
+2026-01-23 00:18:40,072 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: NVIC
+2026-01-23 00:18:40,072 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: USART
+2026-01-23 00:18:40,072 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: STMicroelectronics.X-CUBE-AI.10.2.0
+2026-01-23 00:18:40,073 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: GPIO
+2026-01-23 00:18:40,078 [INFO] CodeGenerator:892 - code generatio: config db path: /opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.common.mx_6.15.0.202507011659//db/
+2026-01-23 00:18:40,087 [WARN] IP:2250 - I2C_Coeff_DF not found: check if there is a RefParameter without a condition.
+2026-01-23 00:18:40,088 [WARN] IP:2250 - Analog_Filter not found: check if there is a RefParameter without a condition.
+2026-01-23 00:18:40,373 [INFO] IP:3329 - RTE Config file name : RTE_Component
+2026-01-23 00:18:40,374 [INFO] IP:3347 - RTE template : RTE_Components.ftl
+2026-01-23 00:18:40,389 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/license.tmp_save
+2026-01-23 00:18:40,537 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/license.tmp
+2026-01-23 00:18:40,624 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/gpio.tmp_save
+2026-01-23 00:18:40,863 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/gpio.tmp
+2026-01-23 00:18:41,057 [INFO] Middleware:1452 - No code input for Bsp Dependency
+2026-01-23 00:18:41,058 [INFO] Middleware:1452 - No code input for Bsp Dependency
+2026-01-23 00:18:41,059 [INFO] IP:3329 - RTE Config file name : RTE_Component
+2026-01-23 00:18:41,059 [INFO] IP:3347 - RTE template : RTE_Components.ftl
+2026-01-23 00:18:41,066 [INFO] Middleware:1452 - No code input for Bsp Dependency
+2026-01-23 00:18:41,067 [INFO] Middleware:1452 - No code input for Bsp Dependency
+2026-01-23 00:18:41,067 [INFO] IP:3329 - RTE Config file name : RTE_Component
+2026-01-23 00:18:41,067 [INFO] IP:3347 - RTE template : RTE_Components.ftl
+2026-01-23 00:18:41,079 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/App/app_x-cube-ai.h_save
+2026-01-23 00:18:41,183 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/App/app_x-cube-ai.h
+2026-01-23 00:18:41,188 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/constants_ai.h_save
+2026-01-23 00:18:41,305 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/constants_ai.h
+2026-01-23 00:18:41,315 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/App/app_x-cube-ai.c_save
+2026-01-23 00:18:41,444 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/X-CUBE-AI/App/app_x-cube-ai.c
+2026-01-23 00:18:41,457 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/stm32f4xx_it.c_save
+2026-01-23 00:18:41,600 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/stm32f4xx_it.c
+2026-01-23 00:18:41,604 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/stm32f4xx_it.h_save
+2026-01-23 00:18:41,721 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/stm32f4xx_it.h
+2026-01-23 00:18:41,723 [INFO] IP:3329 - RTE Config file name : RTE_Component
+2026-01-23 00:18:41,723 [INFO] IP:3347 - RTE template : RTE_Components.ftl
+2026-01-23 00:18:41,723 [INFO] CodeGenerator:2312 - Add RTE Code Input 
+2026-01-23 00:18:41,729 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/RTE_Components.h_save
+2026-01-23 00:18:41,838 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/RTE_Components.h
+2026-01-23 00:18:41,859 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/stm32f4xx_hal_msp.c_save
+2026-01-23 00:18:42,028 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/stm32f4xx_hal_msp.c
+2026-01-23 00:18:42,032 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/system.tmp_save
+2026-01-23 00:18:42,126 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/MXTmpFiles/system.tmp
+2026-01-23 00:18:42,137 [INFO] CodeEngine:321 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/stm32f4xx_hal_conf.h_save
+2026-01-23 00:18:42,255 [INFO] CodeEngine:345 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/stm32f4xx_hal_conf.h
+2026-01-23 00:18:42,289 [WARN] IPConfigManager:3238 - Warning: the RefConfig PLL2P_FOR_MCO is not available in your config.xml file
+2026-01-23 00:18:42,314 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/main.h_save
+2026-01-23 00:18:42,414 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Inc/main.h
+2026-01-23 00:18:42,418 [INFO] CodeEngine:265 - oldGeneratedFile, /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/main.c_save
+2026-01-23 00:18:42,640 [INFO] CodeEngine:289 - Generated code: /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Core/Src/main.c
+2026-01-23 00:18:42,843 [INFO] AInterface:322 - ModelName:network; files:[/home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite]; type:TFLite; compression:None
+2026-01-23 00:18:42,844 [INFO] AInterface:526 - workspaceTempDir: /tmp/mxAI_workspace57851923246279418462394959176916
+2026-01-23 00:18:42,845 [INFO] AInterface:1176 - Setting Env: /home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux
+2026-01-23 00:18:42,850 [INFO] STM32CubeIDEBuilder:265 - Looking for gnu-tools-for-stm32 tools/bin/arm-none-eabi-gcc in /opt/st/stm32cubeide_1.19.0
+2026-01-23 00:18:42,854 [INFO] STM32CubeIDEBuilder:294 - checking /opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/arm-none-eabi-gcc
+2026-01-23 00:18:42,854 [INFO] STM32CubeIDEBuilder:297 - ret=/opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/arm-none-eabi-gcc
+2026-01-23 00:18:42,854 [INFO] STM32CubeIDEBuilder:311 - returning /opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/arm-none-eabi-gcc
+2026-01-23 00:18:42,854 [INFO] AInterface:1233 - Custom PATH variable: /home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux:/bin:/usr/bin:/usr/sbin:/sbin:/home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux/node/bin:/opt/st/stm32cubeide_1.19.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin
+2026-01-23 00:18:42,881 [INFO] CmdLine:115 - Command: /home/gaksamaz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.0/Utilities/linux/stedgeai generate --target stm32f4 --name network -m /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite --compression none --verbosity 1 --workspace /tmp/mxAI_workspace57851923246279418462394959176916 --output /home/gaksamaz/.stm32cubemx/network_output
+2026-01-23 00:18:42,881 [INFO] AIModelDetailledView:2380 - Analysis status: pending
+2026-01-23 00:18:44,265 [INFO] CmdLine:76 - ST Edge AI Core v2.2.0-20266 2adc00962
+2026-01-23 00:18:57,141 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:18:57,142 [INFO] CmdLine:76 - Creating c (debug) info json file /home/gaksamaz/.stm32cubemx/network_output/network_c_info.json
+2026-01-23 00:18:57,190 [INFO] CmdLine:76 -  
+2026-01-23 00:18:57,190 [INFO] CmdLine:76 -  Exec/report summary (generate)
+2026-01-23 00:18:57,191 [INFO] CmdLine:76 -  ---------------------------------------------------------------------------------------------------------------------------
+2026-01-23 00:18:57,192 [INFO] CmdLine:76 -  model file         :   /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite   
+2026-01-23 00:18:57,192 [INFO] CmdLine:76 -  type               :   tflite                                                                                              
+2026-01-23 00:18:57,193 [INFO] CmdLine:76 -  c_name             :   network                                                                                             
+2026-01-23 00:18:57,193 [INFO] CmdLine:76 -  compression        :   none                                                                                                
+2026-01-23 00:18:57,194 [INFO] CmdLine:76 -  options            :   allocate-inputs, allocate-outputs                                                                   
+2026-01-23 00:18:57,194 [INFO] CmdLine:76 -  optimization       :   balanced                                                                                            
+2026-01-23 00:18:57,195 [INFO] CmdLine:76 -  target/series      :   stm32f4                                                                                             
+2026-01-23 00:18:57,196 [INFO] CmdLine:76 -  workspace dir      :   /tmp/mxAI_workspace57851923246279418462394959176916                                                 
+2026-01-23 00:18:57,196 [INFO] CmdLine:76 -  output dir         :   /home/gaksamaz/.stm32cubemx/network_output                                                          
+2026-01-23 00:18:57,197 [INFO] CmdLine:76 -  model_fmt          :   ss/sa per tensor                                                                                    
+2026-01-23 00:18:57,197 [INFO] CmdLine:76 -  model_name         :   motor_fault_detection                                                                               
+2026-01-23 00:18:57,197 [INFO] CmdLine:76 -  model_hash         :   0x6ec50f58690d6d70c7c11a897cae472c                                                                  
+2026-01-23 00:18:57,198 [INFO] CmdLine:76 -  params #           :   5,185 items (5.39 KiB)                                                                              
+2026-01-23 00:18:57,198 [INFO] CmdLine:76 -  ---------------------------------------------------------------------------------------------------------------------------
+2026-01-23 00:18:57,198 [INFO] CmdLine:76 -  input 1/1          :   'serving_default_dense_input0', int8(1x39), 39 Bytes, QLinear(0.034266364,-28,int8), activations    
+2026-01-23 00:18:57,198 [INFO] CmdLine:76 -  output 1/1         :   'nl_4', int8(1x1), 1 Bytes, QLinear(0.003906250,-128,int8), activations                             
+2026-01-23 00:18:57,199 [INFO] CmdLine:76 -  macc               :   5,186                                                                                               
+2026-01-23 00:18:57,199 [INFO] CmdLine:76 -  weights (ro)       :   5,524 B (5.39 KiB) (1 segment) / -15,216(-73.4%) vs float model                                     
+2026-01-23 00:18:57,199 [INFO] CmdLine:76 -  activations (rw)   :   224 B (224 B) (1 segment) *                                                                         
+2026-01-23 00:18:57,199 [INFO] CmdLine:76 -  ram (total)        :   224 B (224 B) = 224 + 0 + 0                                                                         
+2026-01-23 00:18:57,200 [INFO] CmdLine:76 -  ---------------------------------------------------------------------------------------------------------------------------
+2026-01-23 00:18:57,200 [INFO] CmdLine:76 -  (*) 'input'/'output' buffers are allocated in the activations buffer
+2026-01-23 00:18:57,211 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:18:57,211 [INFO] CmdLine:76 - Computing AI RT data/code size (target=stm32f4)..
+2026-01-23 00:18:58,741 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:18:58,742 [INFO] CmdLine:76 -  Requested memory size by section - "stm32f4" target
+2026-01-23 00:18:58,743 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:18:58,744 [INFO] CmdLine:76 -  module                            text   rodata    data   bss
+2026-01-23 00:18:58,745 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:18:58,746 [INFO] CmdLine:76 -  NetworkRuntime1020_CM4_GCC.a     7,504        0       0     0
+2026-01-23 00:18:58,747 [INFO] CmdLine:76 -  network.o                          628      522   2,060   120
+2026-01-23 00:18:58,748 [INFO] CmdLine:76 -  network_data.o                      48       16      88     0
+2026-01-23 00:18:58,748 [INFO] CmdLine:76 -  lib (toolchain)*                 1,652        0       0     0
+2026-01-23 00:18:58,749 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:18:58,750 [INFO] CmdLine:76 -  RT total**                       9,832      538   2,148   120
+2026-01-23 00:18:58,751 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:18:58,752 [INFO] CmdLine:76 -  weights                              0    5,528       0     0
+2026-01-23 00:18:58,753 [INFO] CmdLine:76 -  activations                          0        0       0   224
+2026-01-23 00:18:58,754 [INFO] CmdLine:76 -  io                                   0        0       0     0
+2026-01-23 00:18:58,756 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:18:58,757 [INFO] CmdLine:76 -  TOTAL                            9,832    6,066   2,148   344
+2026-01-23 00:18:58,759 [INFO] CmdLine:76 -  ------------------------------ ------- -------- ------- -----
+2026-01-23 00:18:58,760 [INFO] CmdLine:76 -  *  toolchain objects (libm/libgcc*)
+2026-01-23 00:18:58,761 [INFO] CmdLine:76 -  ** RT AI runtime objects (kernels+infrastructure)
+2026-01-23 00:18:58,761 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:18:58,762 [INFO] CmdLine:76 -   Summary - "stm32f4" target
+2026-01-23 00:18:58,762 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:18:58,762 [INFO] CmdLine:76 -                FLASH (ro)      %*   RAM (rw)       %
+2026-01-23 00:18:58,763 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:18:58,763 [INFO] CmdLine:76 -   RT total         12,518   69.4%      2,268   91.0%
+2026-01-23 00:18:58,764 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:18:58,764 [INFO] CmdLine:76 -   TOTAL            18,046              2,492
+2026-01-23 00:18:58,765 [INFO] CmdLine:76 -   ---------------------------------------------------
+2026-01-23 00:18:58,765 [INFO] CmdLine:76 -   *  rt/total
+2026-01-23 00:18:58,765 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:18:58,765 [INFO] CmdLine:76 -  Generated files (7)
+2026-01-23 00:18:58,765 [INFO] CmdLine:76 -  ------------------------------------------------------------------
+2026-01-23 00:18:58,766 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network_data_params.h
+2026-01-23 00:18:58,766 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network_data_params.c
+2026-01-23 00:18:58,766 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network_data.h
+2026-01-23 00:18:58,767 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network_data.c
+2026-01-23 00:18:58,767 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network_config.h
+2026-01-23 00:18:58,767 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network.h
+2026-01-23 00:18:58,767 [INFO] CmdLine:76 -  /home/gaksamaz/.stm32cubemx/network_output/network.c
+2026-01-23 00:18:58,767 [INFO] CmdLine:76 -                                                        
+2026-01-23 00:18:58,768 [INFO] CmdLine:76 - Creating txt report file /home/gaksamaz/.stm32cubemx/network_output/network_generate_report.txt
+2026-01-23 00:19:02,047 [INFO] CmdLine:76 - elapsed time (generate): 17.781s
+2026-01-23 00:19:03,143 [INFO] CmdLine:148 - stedgeai exit with status: 0
+2026-01-23 00:19:03,147 [INFO] AIModelDetailledView:2380 - Analysis status: done
+2026-01-23 00:19:03,584 [INFO] ProjectBuilder:3606 - Time for Copy HAL[1] : 151mS.
+2026-01-23 00:19:03,586 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,586 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,586 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,587 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,587 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,587 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,587 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,588 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,588 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,588 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,588 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,588 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,589 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,589 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,589 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,589 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,589 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,589 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,590 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,590 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,590 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,590 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,590 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,590 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,591 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,591 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,591 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,591 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,591 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,591 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,591 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,591 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,591 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,591 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,592 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,593 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,593 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,593 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,594 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,595 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,596 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,597 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,598 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,598 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,598 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,598 [ERROR] Middleware:2950 - Invalid RefComponent list
+2026-01-23 00:19:03,604 [INFO] ProjectBuilder:5216 - Project Generator version: 4.7.0-B52
+2026-01-23 00:19:03,793 [INFO] ConfigFileManager:1595 - The Die is : DIE421
+2026-01-23 00:19:06,032 [INFO] ProjectBuilder:5496 - Time for Generating toolchain IDE Files: 2428mS.
+2026-01-23 00:19:06,032 [INFO] ProjectBuilder:3463 - Time for Copy CMSIS : 0mS.
+2026-01-23 00:19:06,038 [INFO] ProjectBuilder:3463 - Time for Copy CMSIS : 0mS.

@@ -1,0 +1,23 @@
+#ifndef FEATURE_EXTRACTION_H
+#define FEATURE_EXTRACTION_H
+
+#include <stdint.h>
+#include <math.h>
+
+#define WINDOW_SIZE 128
+#define NUM_FEATURES 39
+
+// Scaler parametreleri (Python'dan alacağız)
+extern const float scaler_mean[NUM_FEATURES];
+extern const float scaler_scale[NUM_FEATURES];
+
+// Fonksiyonlar
+void extract_features(int16_t accel_x[WINDOW_SIZE],
+                     int16_t accel_y[WINDOW_SIZE],
+                     int16_t accel_z[WINDOW_SIZE],
+                     float features[NUM_FEATURES]);
+
+void normalize_features(float features[NUM_FEATURES],
+                       int8_t normalized[NUM_FEATURES]);
+
+#endif

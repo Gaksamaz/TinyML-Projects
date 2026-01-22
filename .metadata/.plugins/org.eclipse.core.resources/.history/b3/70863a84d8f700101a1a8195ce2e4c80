@@ -1,0 +1,147 @@
+#include "feature_extraction.h"
+#include "arm_math.h"  // CMSIS-DSP için
+
+// Python'dan scaler_params.npz'deki değerleri buraya kopyalayacağız
+// Şimdilik placeholder
+const float scaler_mean[NUM_FEATURES] = {0};  // TODO: Python'dan doldur
+const float scaler_scale[NUM_FEATURES] = {1}; // TODO: Python'dan doldur
+
+// Yardımcı fonksiyonlar
+static float calculate_mean(int16_t *data, uint16_t len) {
+    float sum = 0;
+    for(uint16_t i = 0; i < len; i++) {
+        sum += (float)data[i];
+    }
+    return sum / len;
+}
+
+static float calculate_std(int16_t *data, uint16_t len, float mean) {
+    float sum = 0;
+    for(uint16_t i = 0; i < len; i++) {
+        float diff = (float)data[i] - mean;
+        sum += diff * diff;
+    }
+    return sqrtf(sum / len);
+}
+
+static float calculate_rms(int16_t *data, uint16_t len) {
+    float sum = 0;
+    for(uint16_t i = 0; i < len; i++) {
+        sum += (float)data[i] * (float)data[i];
+    }
+    return sqrtf(sum / len);
+}
+
+// Basitleştirilmiş FFT (CMSIS-DSP kullanarak)
+static void calculate_fft_features(int16_t *data, uint16_t len, float *mean_fft, float *std_fft, float *max_fft) {
+    // FFT için buffer
+    float32_t fft_input[WINDOW_SIZE];
+    float32_t fft_output[WINDOW_SIZE];
+
+    // int16 -> float32
+    for(uint16_t i = 0; i < len; i++) {
+        fft_input[i] = (float32_t)data[i];
+    }
+
+    // CMSIS-DSP FFT (basitleştirilmiş - sadece magnitude)
+    arm_rfft_fast_instance_f32 S;
+    arm_rfft_fast_init_f32(&S, WINDOW_SIZE);
+    arm_rfft_fast_f32(&S, fft_input, fft_output, 0);
+
+    // Magnitude hesapla (sadece ilk yarı)
+    float magnitudes[WINDOW_SIZE/2];
+    for(uint16_t i = 0; i < WINDOW_SIZE/2; i++) {
+        magnitudes[i] = sqrtf(fft_output[2*i]*fft_output[2*i] +
+                             fft_output[2*i+1]*fft_output[2*i+1]);
+    }
+
+    // Mean, std, max
+    float sum = 0, max_val = 0;
+    for(uint16_t i = 0; i < WINDOW_SIZE/2; i++) {
+        sum += magnitudes[i];
+        if(magnitudes[i] > max_val) max_val = magnitudes[i];
+    }
+    *mean_fft = sum / (WINDOW_SIZE/2);
+
+    // Std
+    sum = 0;
+    for(uint16_t i = 0; i < WINDOW_SIZE/2; i++) {
+        float diff = magnitudes[i] - *mean_fft;
+        sum += diff * diff;
+    }
+    *std_fft = sqrtf(sum / (WINDOW_SIZE/2));
+    *max_fft = max_val;
+}
+
+void extract_features(int16_t accel_x[WINDOW_SIZE],
+                     int16_t accel_y[WINDOW_SIZE],
+                     int16_t accel_z[WINDOW_SIZE],
+                     float features[NUM_FEATURES]) {
+
+    uint16_t idx = 0;
+
+    // Her eksen için özellikler çıkar
+    int16_t *axes[3] = {accel_x, accel_y, accel_z};
+
+    for(uint8_t axis = 0; axis < 3; axis++) {
+        int16_t *data = axes[axis];
+
+        // 1. Mean
+        float mean = calculate_mean(data, WINDOW_SIZE);
+        features[idx++] = mean;
+
+        // 2. Std
+        float std = calculate_std(data, WINDOW_SIZE, mean);
+        features[idx++] = std;
+
+        // 3. Variance
+        features[idx++] = std * std;
+
+        // 4-5. Min, Max
+        int16_t min_val = data[0], max_val = data[0];
+        for(uint16_t i = 1; i < WINDOW_SIZE; i++) {
+            if(data[i] < min_val) min_val = data[i];
+            if(data[i] > max_val) max_val = data[i];
+        }
+        features[idx++] = (float)min_val;
+        features[idx++] = (float)max_val;
+
+        // 6. Peak-to-peak
+        features[idx++] = (float)(max_val - min_val);
+
+        // 7. RMS
+        features[idx++] = calculate_rms(data, WINDOW_SIZE);
+
+        // 8. Median (basitleştirilmiş - ortanca değer)
+        features[idx++] = (float)data[WINDOW_SIZE/2];
+
+        // 9-10. Skewness ve Kurtosis (basitleştirilmiş)
+        // Tam hesaplama karmaşık, yaklaşık değerler kullanabiliriz
+        features[idx++] = 0.0f; // Skewness placeholder
+        features[idx++] = 0.0f; // Kurtosis placeholder
+
+        // 11-13. FFT özellikleri
+        float fft_mean, fft_std, fft_max;
+        calculate_fft_features(data, WINDOW_SIZE, &fft_mean, &fft_std, &fft_max);
+        features[idx++] = fft_mean;
+        features[idx++] = fft_std;
+        features[idx++] = fft_max;
+    }
+}
+
+void normalize_features(float features[NUM_FEATURES], int8_t normalized[NUM_FEATURES]) {
+    for(uint16_t i = 0; i < NUM_FEATURES; i++) {
+        // Z-score normalization
+        float normalized_float = (features[i] - scaler_mean[i]) / scaler_scale[i];
+
+        // Quantize to int8 [-128, 127]
+        // X-CUBE-AI input quantization: scale=0.034266, zero_point=-28
+        float quantized = (normalized_float / 0.034266f) - 28.0f;
+
+        // Clamp to int8 range
+        if(quantized > 127.0f) quantized = 127.0f;
+        if(quantized < -128.0f) quantized = -128.0f;
+
+        normalized[i] = (int8_t)quantized;
+    }
+}
