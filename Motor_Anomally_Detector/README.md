@@ -77,7 +77,7 @@ const float scaler_mean[NUM_FEATURES] = { /* paste values */ };
 const float scaler_scale[NUM_FEATURES] = { /* paste values */ };
 ```
 
-## 📊 System Architecture
+##  System Architecture
 
 ```
 MPU6050 → STM32 I2C → Circular Buffer (128 samples)
