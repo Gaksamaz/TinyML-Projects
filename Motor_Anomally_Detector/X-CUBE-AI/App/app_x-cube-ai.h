@@ -2,10 +2,21 @@
   ******************************************************************************
   * @file    app_x-cube-ai.h
   * @author  X-CUBE-AI C code generator
-  * @brief   AI application header (simplified for inference only)
+  * @brief   AI application header
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2024 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
   ******************************************************************************
   */
 
+/* Define to prevent recursive inclusion -------------------------------------*/
 #ifndef __APP_X_CUBE_AI_H
 #define __APP_X_CUBE_AI_H
 
@@ -22,19 +33,11 @@ extern "C" {
 /* USER CODE BEGIN defines */
 /* USER CODE END defines */
 
-/**
-  * @brief  Initialize X-CUBE-AI
-  * @retval None
-  */
 void MX_X_CUBE_AI_Init(void);
-
-/**
-  * @brief  Run AI inference
-  * @param  input: pointer to input data (int8 array)
-  * @param  output: pointer to output data (int8 array)
-  * @retval None
-  */
 void MX_X_CUBE_AI_Process(ai_i8 *input, ai_i8 *output);
+
+/* USER CODE BEGIN EV */
+/* USER CODE END EV */
 
 #ifdef __cplusplus
 }

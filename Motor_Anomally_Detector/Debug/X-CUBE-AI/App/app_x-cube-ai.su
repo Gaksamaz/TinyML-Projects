@@ -1,2 +1,2 @@
-../X-CUBE-AI/App/app_x-cube-ai.c:33:6:MX_X_CUBE_AI_Init	72	static
-../X-CUBE-AI/App/app_x-cube-ai.c:67:6:MX_X_CUBE_AI_Process	0	static
+../X-CUBE-AI/App/app_x-cube-ai.c:45:6:MX_X_CUBE_AI_Init	72	static
+../X-CUBE-AI/App/app_x-cube-ai.c:79:6:MX_X_CUBE_AI_Process	0	static

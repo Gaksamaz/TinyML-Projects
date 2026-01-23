@@ -104,3 +104,15 @@ long _sys_flen (FILEHANDLE fh) {
       return (0);
 }
 #endif
+
+#include <stdlib.h>
+
+void *__wrap_malloc(size_t size)
+{
+    return malloc(size);
+}
+
+void __wrap_free(void *ptr)
+{
+    free(ptr);
+}

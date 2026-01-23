@@ -8,7 +8,7 @@ BAUDRATE = 115200
 TIMEOUT = 1
 
 # ===== OUTPUT FILE =====
-CSV_FILE = 'mpu6050_vibration_data.csv'
+CSV_FILE = 'mpu6050_vibration_data_broken.csv'
 
 ser = serial.Serial(PORT, BAUDRATE, timeout=TIMEOUT)
 print(f"Connected to {PORT}")

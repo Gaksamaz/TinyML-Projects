@@ -41,8 +41,8 @@
 // MODE SELECTION - Uncomment only one!
 // ============================================================
 
-#define MODE_DATA_COLLECTION    // CSV data collection mode
-//#define MODE_AI_INFERENCE        // TinyML real-time inference mode
+//#define MODE_DATA_COLLECTION    // CSV data collection mode
+#define MODE_AI_INFERENCE        // TinyML real-time inference mode
 
 // ============================================================
 
@@ -129,25 +129,25 @@ ai_i8 ai_output[AI_NETWORK_OUT_1_SIZE];
 
 const float scaler_mean[NUM_FEATURES] = {
 
-	-15960.801537f, 733.858305f, 540699.321482f, -17881.661290f, -14029.306452f,
-	3852.354839f, 15977.730794f, -15989.241935f, -0.158260f, 0.152065f,
-	37847.250508f, 252688.928269f, 2042982.596774f, 728.403478f, 336.948713f,
-    113873.260254f, -181.000000f, 1523.451613f, 1704.451613f, 803.000116f,
-	743.129032f, -0.012274f, -0.036510f, 4397.173964f, 11446.914999f,
-	93235.645161f, 726.122480f, 612.677873f, 376512.889436f, -1303.612903f,
-	2147.370968f, 3450.983871f, 953.326762f, 802.338710f, -0.706932f,
-	1.113494f, 6375.803494f, 11949.868538f, 92943.677419f,
+	    -3714.725216f, 9092.618269f, 137337955.994646f, -19432.379310f, 11708.689655f,
+	    31141.068966f, 10093.255494f, -3321.284483f, -0.072797f, -1.038628f,
+	    56639.887069f, 108522.163594f, 705873.376018f, -876.960971f, 14789.673232f,
+	    399287284.974743f, -18073.189655f, 17733.896552f, 35807.086207f, 14907.851092f,
+	    -1582.853448f, 0.179441f, -1.117320f, 71875.664944f, 153221.116708f,
+	    1126660.901713f, 14735.743400f, 3152.982249f, 16335605.078946f, 9164.241379f,
+	    22407.862069f, 13243.620690f, 15294.498650f, 14334.362069f, 0.320628f,
+	    -0.597872f, 50169.662968f, 234394.639770f, 1886175.155172f,
 };
 
 const float scaler_scale[NUM_FEATURES] = {
-	41.257517f, 46.382218f, 67540.329686f, 171.066526f, 261.322017f,
-	306.749246f, 41.302254f, 49.314064f, 0.185328f, 0.291223f,
-	418.694327f, 650.579763f, 5280.962208f, 42.455816f, 18.407200f,
-	12347.602683f, 175.187365f, 57.327209f, 179.862822f, 37.923567f,
-	46.672325f, 0.221091f, 0.364978f, 174.656929f, 665.968162f,
-	5434.344439f, 108.919074f, 33.744829f, 41112.435501f, 193.836592f,
-	185.856147f, 246.085088f, 82.451160f, 132.682187f, 0.193159f,
-	0.464713f, 323.695297f, 1588.832135f, 13941.641493f,
+	    1564.342573f, 7393.392253f, 128224678.542884f, 14278.266373f, 10904.352921f,
+	    25133.948630f, 7191.001365f, 1286.879153f, 0.280856f, 0.298814f,
+	    43575.087628f, 69515.316296f, 423512.369132f, 475.145664f, 13436.995597f,
+	    372726751.321996f, 15746.254925f, 16109.452647f, 31854.938520f, 13343.091273f,
+	    2383.245269f, 0.228491f, 0.701622f, 65389.807373f, 135725.983718f,
+	    1014761.450656f, 729.383150f, 2528.696901f, 15876115.710273f, 5154.172298f,
+	    5628.592485f, 10666.083655f, 296.731278f, 1119.012006f, 0.279202f,
+	    0.449865f, 15345.405938f, 10939.634098f, 93361.043177f,
 };
 
 // AI quantization parameters (From the X-CUBE-AI analysis report)
@@ -192,7 +192,7 @@ float dequantize_output(ai_i8 output);
 
 void UART_Send(char *text)
 {
-    HAL_UART_Transmit(&huart2, (uint8_t*)text, strlen(text), 5000);
+    HAL_UART_Transmit(&huart2, (uint8_t*)text, strlen(text), 1000);
 }
 
 // ============================================================
@@ -265,7 +265,7 @@ void extract_features_simple(int16_t *ax, int16_t *ay, int16_t *az, float *feat)
         // 7. RMS (Root Mean Square)
         feat[idx++] = calculate_rms(data, WINDOW_SIZE);
 
-        // 8. Median (basitleştirilmiş - ortanca değer)
+        // 8. Median
         feat[idx++] = (float)data[WINDOW_SIZE/2];
 
         // 9-10. Skewness & Kurtosis (Simplified – set to 0)
@@ -339,7 +339,7 @@ int main(void)
   MX_GPIO_Init();
   MX_I2C1_Init();
   MX_USART2_UART_Init();
-  MX_X_CUBE_AI_Init();
+
   /* USER CODE BEGIN 2 */
 
   // X-CUBE-AI start inference mode
@@ -490,26 +490,26 @@ int main(void)
   UART_Send(msg);
   sprintf(msg, "  Features:      %d per window\r\n", NUM_FEATURES);
   UART_Send(msg);
-  sprintf(msg, "  Threshold:     %.2f\r\n", THRESHOLD);
+  sprintf(msg, "  Threshold:     0.50\r\n", THRESHOLD);
   UART_Send(msg);
 
   UART_Send("\r\n--- REAL-TIME INFERENCE STARTED ---\r\n");
   UART_Send("Collecting first window (128 samples)...\r\n\r\n");
 
-#endif
 
+
+#endif
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  /* Infinite loop */
-    /* USER CODE BEGIN WHILE */
-    while (1)
-    {
-      /* USER CODE END WHILE */
 
-      /* USER CODE BEGIN 3 */
 
+  while (1)
+  {
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
       // ============================================================
       // MODE-SPECIFIC MAIN LOOP
       // ============================================================
@@ -558,49 +558,58 @@ int main(void)
   #elif defined(MODE_AI_INFERENCE)
       // ========== AI INFERENCE LOOP ==========
 
-      MPU6050_Read_Accel(&hi2c1, &mpu_data);
+        MPU6050_Read_Accel(&hi2c1, &mpu_data);
 
-      accel_x_buffer[buffer_index] = mpu_data.accel_x;
-      accel_y_buffer[buffer_index] = mpu_data.accel_y;
-      accel_z_buffer[buffer_index] = mpu_data.accel_z;
+        accel_x_buffer[buffer_index] = mpu_data.accel_x;
+        accel_y_buffer[buffer_index] = mpu_data.accel_y;
+        accel_z_buffer[buffer_index] = mpu_data.accel_z;
 
-      buffer_index++;
+        buffer_index++;
+
+        if(buffer_index % 32 == 0)
+        {
+            sprintf(msg, "Collecting: %d/128\r\n", buffer_index);
+            UART_Send(msg);
+        }
 
       if(buffer_index >= WINDOW_SIZE)
       {
           buffer_index = 0;
 
+          UART_Send("\r\n>>> Analyzing window...\r\n");
+
           extract_features_simple(accel_x_buffer, accel_y_buffer, accel_z_buffer, features);
           normalize_and_quantize(features, ai_input);
-
-          // DOĞRU KULLANIM - parametrelerle
           MX_X_CUBE_AI_Process(ai_input, ai_output);
 
           float prediction = dequantize_output(ai_output[0]);
+          int pred_int = (int)(prediction * 1000);
+
+          sprintf(msg, "Prediction (raw): %d\r\n", pred_int);
+          UART_Send(msg);
 
           if(prediction > THRESHOLD)
           {
-              sprintf(msg, ">>> FAULT! Score: %.3f <<<\r\n", prediction);
+              sprintf(msg, "⚠ FAULT DETECTED! (Score: 0.%03d)\r\n\r\n", pred_int);
               UART_Send(msg);
               HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_SET);
           }
           else
           {
-              sprintf(msg, "OK (%.3f)\r\n", prediction);
+              sprintf(msg, "✓ Motor OK (Score: 0.%03d)\r\n\r\n", pred_int);
               UART_Send(msg);
               HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
           }
+
       }
 
       HAL_Delay(SAMPLING_RATE_MS);
-  #endif
+
+#endif
 
     }
-    /* USER CODE END 3 */
-
-  }
   /* USER CODE END 3 */
-
+}
 
 /**
   * @brief System Clock Configuration

@@ -1,6 +1,6 @@
 ST Edge AI Core v2.2.0-20266 2adc00962
-Created date          : 2026-01-23 00:18:58
-Parameters            : generate --target stm32f4 --name network -m /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite --compression none --verbosity 1 --workspace /tmp/mxAI_workspace57851923246279418462394959176916 --output /home/gaksamaz/.stm32cubemx/network_output
+Created date          : 2026-01-23 15:08:04
+Parameters            : generate --target stm32f4 --name network -m /home/gaksamaz/Desktop/TinyML/Motor_Anomally_Detector/Model_Training/motor_fault_detection.tflite --compression none --verbosity 1 --workspace /tmp/mxAI_workspace830857593394014087299238244515313 --output /home/gaksamaz/.stm32cubemx/network_output
 
 Exec/report summary (generate)
 ---------------------------------------------------------------------------------------------------------------------------
@@ -11,14 +11,14 @@ compression        :   none
 options            :   allocate-inputs, allocate-outputs                                                                   
 optimization       :   balanced                                                                                            
 target/series      :   stm32f4                                                                                             
-workspace dir      :   /tmp/mxAI_workspace57851923246279418462394959176916                                                 
+workspace dir      :   /tmp/mxAI_workspace830857593394014087299238244515313                                                
 output dir         :   /home/gaksamaz/.stm32cubemx/network_output                                                          
 model_fmt          :   ss/sa per tensor                                                                                    
 model_name         :   motor_fault_detection                                                                               
-model_hash         :   0x6ec50f58690d6d70c7c11a897cae472c                                                                  
+model_hash         :   0x64543f0ce2c40813c60313c2b75ab462                                                                  
 params #           :   5,185 items (5.39 KiB)                                                                              
 ---------------------------------------------------------------------------------------------------------------------------
-input 1/1          :   'serving_default_dense_input0', int8(1x39), 39 Bytes, QLinear(0.034266364,-28,int8), activations    
+input 1/1          :   'serving_default_dense_input0', int8(1x39), 39 Bytes, QLinear(0.044015720,-17,int8), activations    
 output 1/1         :   'nl_4', int8(1x1), 1 Bytes, QLinear(0.003906250,-128,int8), activations                             
 macc               :   5,186                                                                                               
 weights (ro)       :   5,524 B (5.39 KiB) (1 segment) / -15,216(-73.4%) vs float model                                     
