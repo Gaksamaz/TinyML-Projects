@@ -25,10 +25,10 @@ normal_file = os.path.join(DATA_DIR, 'mpu6050_vibration_data.csv')
 
 # Check if files exist
 if not os.path.exists(broken_file):
-    print(f"❌ ERROR: {broken_file} not found!")
+    print(f"ERROR: {broken_file} not found!")
     exit(1)
 if not os.path.exists(normal_file):
-    print(f"❌ ERROR: {normal_file} not found!")
+    print(f"ERROR: {normal_file} not found!")
     exit(1)
 
 # Read CSV files
