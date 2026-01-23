@@ -1,36 +1,200 @@
-Motor Anomaly Detection with TinyML 🚀
-This project implements an end-to-end TinyML solution to detect motor vibration anomalies in real-time. It uses an STM32F446RE Nucleo microcontroller, an MPU6050 accelerometer, and an optimized Neural Network model deployed via ST X-CUBE-AI.
+#  TinyML Motor Anomaly Detection
 
-🛠️ Tech Stack
-Hardware: STM32F446RE (Cortex-M4), MPU6050 Accelerometer.
+Real-time motor fault detection system using TinyML on STM32F446RE microcontroller with MPU6050 accelerometer sensor.
 
-Firmware: C (STM32 HAL), CMSIS-DSP (for FFT).
+##  Overview
 
-AI/ML: Python, TensorFlow Lite.
+This project implements an edge AI solution for predictive maintenance of industrial motors. The system collects vibration data from an MPU6050 sensor, extracts time-domain features, and uses a quantized neural network to detect motor anomalies in real-time.
 
-Tools: STM32CubeIDE, X-CUBE-AI, VS Code.
+**Key Features:**
+- Dual-mode operation: Data Collection & AI Inference
+- Real-time vibration analysis at 100Hz sampling rate
+- Lightweight TinyML model (39 features, int8 quantization)
+- On-device inference with <2 second latency
+- Visual feedback via onboard LED
 
-🧠 Key Features
-Dual Mode Firmware: Toggle between high-speed Data Collection (CSV via Serial) and Real-time Inference.
+##  Hardware Requirements
 
-Signal Processing: Advanced feature extraction including Mean, RMS, Std, Peak-to-Peak, and FFT (Frequency Domain) analysis.
+- **Microcontroller:** STM32F446RE Nucleo board
+- **Sensor:** MPU6050 (3-axis accelerometer/gyroscope)
+- **Connections:**
+  - SCL → PB8 (I2C1)
+  - SDA → PB9 (I2C1)
+  - VCC → 3.3V
+  - GND → GND
 
-Optimized Model: INT8 quantized Neural Network for low-latency execution on the edge.
+##  Software Stack
 
-Real-time Feedback: Visual alerts via onboard LEDs and detailed probability scores via Serial Monitor.
+- **IDE:** STM32CubeIDE
+- **Framework:** STM32 HAL
+- **AI:** X-CUBE-AI (STM32's ML framework)
+- **Training:** Python (scikit-learn, TensorFlow Lite)
+- **Serial Communication:** 115200 baud UART
 
-🚀 Quick Start
-Hardware: Connect MPU6050 to STM32 (I2C1: PB8-SCL, PB9-SDA).
+##  Quick Start
 
-Collect Data: Set #define MODE_DATA_COLLECTION in main.c and run scripts/data_logger.py.
+### 1. Data Collection Mode
 
-Train: generate the model.tflite and scaler_params.npz.
+Collect training data from healthy and faulty motors:
 
-Deploy: Import the model into STM32CubeIDE using X-CUBE-AI, switch to #define MODE_AI_INFERENCE, and flash the device.
+```c
+#define MODE_DATA_COLLECTION  // Uncomment this line
+//#define MODE_AI_INFERENCE   // Comment this line
+```
 
-📈 Performance
-Inference Latency: < 5ms
+- Collects 10,000 samples at 100Hz (100 seconds)
+- Outputs CSV format: `accel_x, accel_y, accel_z`
+- LED toggles every 1000 samples as progress indicator
 
-Accuracy: ~98% (Tested on various vibration profiles)
+### 2. Model Training
 
-Memory Footprint: ~30KB Flash / ~8KB RAM
+Use the provided Python scripts to:
+1. Load CSV data from healthy/faulty motors
+2. Extract 39 statistical features per 128-sample window
+3. Train a binary classifier (healthy vs. faulty)
+4. Convert to TensorFlow Lite (int8 quantization)
+5. Generate X-CUBE-AI compatible `.tflite` file
+
+**Feature Set (13 per axis × 3 axes):**
+- Statistical: Mean, Std, Variance, Min, Max, Peak-to-Peak, RMS, Median
+- Frequency-domain approximations: FFT Mean, FFT Std, FFT Max
+- Shape: Skewness, Kurtosis
+
+### 3. AI Inference Mode
+
+Deploy the trained model for real-time anomaly detection:
+
+```c
+//#define MODE_DATA_COLLECTION  // Comment this line
+#define MODE_AI_INFERENCE       // Uncomment this line
+```
+
+**Update Scaler Parameters:**
+After training, copy the normalization parameters from `scaler_params.npz` into `main.c`:
+
+```c
+const float scaler_mean[NUM_FEATURES] = { /* paste values */ };
+const float scaler_scale[NUM_FEATURES] = { /* paste values */ };
+```
+
+## 📊 System Architecture
+
+```
+MPU6050 → STM32 I2C → Circular Buffer (128 samples)
+                            ↓
+                    Feature Extraction (39 features)
+                            ↓
+                    Normalization & Quantization
+                            ↓
+                    TinyML Model (int8)
+                            ↓
+                    Decision (Threshold = 0.5)
+                            ↓
+                    LED + UART Output
+```
+
+##  Configuration Parameters
+
+| Parameter | Value | Description |
+|-----------|-------|-------------|
+| `SAMPLING_RATE_MS` | 10 | 100Hz sampling rate |
+| `WINDOW_SIZE` | 128 | Samples per inference window |
+| `NUM_FEATURES` | 39 | Total extracted features |
+| `THRESHOLD` | 0.5 | Anomaly detection threshold |
+| `MAX_SAMPLES` | 10000 | Data collection sample count |
+
+##  Performance Metrics
+
+- **Inference Time:** ~200ms per window
+- **Memory Usage:** <5KB RAM, ~20KB Flash (model)
+- **Sampling Rate:** 100Hz (10ms period)
+- **Window Duration:** 1.28 seconds (128 samples)
+
+##  Troubleshooting
+
+**Issue:** I2C device not found
+- **Solution:** Check wiring, verify 0x68 address, use pull-up resistors if needed
+
+**Issue:** AI inference not starting
+- **Solution:** Verify X-CUBE-AI network is properly initialized and scaler parameters are updated
+
+##  Serial Output Examples
+
+**Data Collection Mode:**
+```
+============================================
+   MPU6050 Data Collection Mode
+============================================
+Samples to collect: 10000
+Sampling rate: 100 Hz
+
+--- DATA START ---
+accel_x,accel_y,accel_z
+-3826,14532,1024
+-3801,14556,1008
+...
+```
+
+**AI Inference Mode:**
+```
+============================================
+   TinyML Motor Anomaly Detection
+   STM32F446RE + MPU6050 + X-CUBE-AI
+============================================
+
+Collecting: 32/128
+Collecting: 64/128
+Collecting: 96/128
+Collecting: 128/128
+
+>>> Analyzing window...
+✓ Motor OK (Score: 0.123)
+
+>>> Analyzing window...
+⚠️ FAULT DETECTED! (Score: 0.847)
+```
+
+##  Project Structure
+
+```
+Motor_Anomally_Detector/
+├── Core/
+│   ├── Src/
+│   │   └── main.c              # Main application code
+│   └── Inc/
+│       ├── main.h
+│       └── mpu6050.h           # MPU6050 driver header
+├── X-CUBE-AI/
+│   └── App/
+│       └── network_*.c/h       # Generated AI model
+├── Data_Colection
+│   ├── data_collection.py      # Serial data logger
+│
+|──Model_Training   
+│   └── scalar_params.py      # Export normalization params
+|   ├── train_model.py          # ML training pipeline
+└── README.md
+```
+
+##  Future Improvements
+
+- [ ] Add multi-class fault classification (bearing, unbalance, misalignment)
+- [ ] Implement frequency-domain features (FFT)
+- [ ] Add low-power mode with interrupt-based sampling
+- [ ] Wireless data transmission (BLE/Wi-Fi)
+- [ ] Implement online learning for model adaptation
+
+##  License
+
+This project is open-source and available under the MIT License.
+
+##  Author
+
+**Gaksamaz**  
+GitHub: [@Gaksamaz](https://github.com/Gaksamaz)
+
+##  Acknowledgments
+
+- STMicroelectronics for X-CUBE-AI framework
+- TensorFlow Lite for Microcontrollers
+- MPU6050 community drivers
